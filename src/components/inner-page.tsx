@@ -1,0 +1,27 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { MobileActionBar } from "./mobile-action-bar";
+import { SiteFooter } from "./site-footer";
+import { SiteHeader } from "./site-header";
+
+export function InnerPage({ title, eyebrow, children }: { title: string; eyebrow: string; children?: React.ReactNode }) {
+  return (
+    <>
+      <SiteHeader />
+      <main>
+        <section className="inner-hero"><div className="container"><p className="section-kicker" style={{ color: "#F5C928" }}>{eyebrow}</p><h1>{title}</h1></div></section>
+        {children ?? (
+          <section className="placeholder-page">
+            <div>
+              <h2>Information Under Preparation</h2>
+              <p>This page is part of the approved website structure. Its content, approved photographs and school information will be added before launch.</p>
+              <Link className="text-link" href="/admissions">Admission Enquiries <ArrowRight size={17} /></Link>
+            </div>
+          </section>
+        )}
+      </main>
+      <SiteFooter />
+      <MobileActionBar />
+    </>
+  );
+}
