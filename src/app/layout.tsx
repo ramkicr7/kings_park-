@@ -1,7 +1,19 @@
+
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Playfair_Display, Plus_Jakarta_Sans, Noto_Sans_Tamil } from "next/font/google";
+import {
+  Manrope,
+  Playfair_Display,
+  Plus_Jakarta_Sans,
+  Noto_Sans_Tamil,
+} from "next/font/google";
+
 import "./globals.css";
+
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+});
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -27,13 +39,21 @@ export const metadata: Metadata = {
     "Nurturing young minds with quality education, dedicated teaching and genuine care in Ennore, Chennai.",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
   return (
     <html
       lang="en"
       className={`${jakarta.variable} ${playfair.variable} ${tamil.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body
+        className={`${manrope.variable} min-h-full flex flex-col`}
+      >
+        {children}
+      </body>
     </html>
   );
 }
