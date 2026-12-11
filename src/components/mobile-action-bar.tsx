@@ -1,6 +1,27 @@
 import { Phone, MessageCircle, GraduationCap } from "lucide-react";
 
-export function MobileActionBar() {
+const admissionsWhatsAppUrl =
+  "https://wa.me/917989086003?text=" +
+  encodeURIComponent(
+    "Hello, I would like to enquire about admissions at King's Park Nursery and Primary School.",
+  );
+
+export function MobileActionBar({ mode = "default" }: { mode?: "default" | "admissions" }) {
+  if (mode === "admissions") {
+    return (
+      <nav className="mobile-action-bar mobile-action-bar-support" aria-label="Admission support">
+        <a href="tel:+918270661421">
+          <Phone size={20} />
+          <span><strong>Call Support</strong><small>+91 8270661421</small></span>
+        </a>
+        <a href={admissionsWhatsAppUrl} target="_blank" rel="noopener noreferrer">
+          <MessageCircle size={20} />
+          <span><strong>WhatsApp Support</strong><small>+91 7989086003</small></span>
+        </a>
+      </nav>
+    );
+  }
+
   return (
     <nav className="mobile-action-bar" aria-label="Quick actions">
       <a href="tel:+918270661421"><Phone size={18} /><span>Call</span></a>

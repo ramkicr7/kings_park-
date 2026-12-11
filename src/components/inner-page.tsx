@@ -10,10 +10,12 @@ export function InnerPage({
   title,
   eyebrow,
   children,
+  mobileActionMode = "default",
 }: {
   title: string;
   eyebrow: string;
   children?: ReactNode;
+  mobileActionMode?: "default" | "admissions";
 }) {
   return (
     <>
@@ -47,7 +49,7 @@ export function InnerPage({
       </main>
 
       <SiteFooter />
-      <MobileActionBar />
+      <MobileActionBar mode={mobileActionMode} />
     </>
   );
 }

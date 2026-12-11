@@ -1,33 +1,14 @@
 
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import {
-  Manrope,
-  Playfair_Display,
-  Plus_Jakarta_Sans,
-  Noto_Sans_Tamil,
-} from "next/font/google";
+import { Inter } from "next/font/google";
 
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-});
-
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-});
-
-const tamil = Noto_Sans_Tamil({
-  variable: "--font-tamil",
-  subsets: ["tamil"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -47,11 +28,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${playfair.variable} ${tamil.variable} h-full antialiased`}
+      className={`${inter.variable} h-full antialiased`}
     >
-      <body
-        className={`${manrope.variable} min-h-full flex flex-col`}
-      >
+      <body className="min-h-full flex flex-col">
         {children}
       </body>
     </html>
