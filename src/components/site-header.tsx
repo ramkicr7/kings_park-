@@ -1,14 +1,24 @@
 "use client";
 
+import { InstagramIcon, instagramUrl } from "./instagram";
+import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Mail, MapPin, Menu, Phone, Clock, X } from "lucide-react";
+import {
+  ChevronDown,
+  Clock,
+  Mail,
+  MapPin,
+  Menu,
+  Phone,
+  X,
+} from "lucide-react";
 import { useState } from "react";
 
 const navItems = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "/about", menu: [{ label: "Our Story", href: "/about" }, { label: "Founders & Mission", href: "/about#vision" }] },
+  { label: "About Us", href: "/about" },
   { label: "Academics", href: "/academics", menu: [{ label: "Nursery Education", href: "/academics/nursery" }, { label: "Primary Education", href: "/academics/primary" }] },
-  { label: "School Life", href: "/school-life", menu: [{ label: "Activities", href: "/activities" }, { label: "Gallery", href: "/gallery" }, { label: "News & Events", href: "/news" }] },
+  { label: "ECA & CCA", href: "/activities" },
   { label: "Admissions", href: "/admissions" },
   { label: "Careers", href: "/careers" },
   { label: "Contact Us", href: "/contact" },
@@ -25,19 +35,31 @@ export function SiteHeader() {
           <div className="topbar-items">
             <span><MapPin size={14} /> 8th Street, Ennore</span>
             <a href="tel:+918270661421"><Phone size={14} /> +91 8270661421</a>
-            <a href="mailto:kpsennore@gmail.com"><Mail size={14} /> kpsennore@gmail.com</a>
+            <a aria-label="Email the school" href="mailto:kpsennore@gmail.com"><Mail size={14} /> <span>kpsennore@gmail.com</span></a>
             <span className="topbar-hours"><Clock size={14} /> Mon-Sat, 9 AM-4 PM</span>
+            <a
+              className="topbar-instagram"
+              href={instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow King's Park Academy on Instagram"
+            >
+              <InstagramIcon size={19} />
+            </a>
           </div>
-          <span className="language">EN | தமிழ்</span>
         </div>
       </div>
       <header className="site-header">
         <div className="container header-inner">
           <Link href="/" className="brand" aria-label="King's Park home">
-            <div className="brand-seal" aria-hidden="true">
-              <span className="crown">♛</span>
-              <strong>KP</strong>
-            </div>
+            <Image
+              className="brand-logo"
+              src="/kings-park-logo.jpeg"
+              alt=""
+              width={72}
+              height={72}
+              priority
+            />
             <div className="brand-copy">
               <strong>KING&apos;S PARK</strong>
               <span>NURSERY AND PRIMARY SCHOOL</span>

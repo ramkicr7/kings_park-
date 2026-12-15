@@ -1,99 +1,37 @@
+﻿"use client";
 
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-
-type Teacher = {
-  subject: string;
-  name: string;
-};
-
-const teachers: Teacher[] = [
-  { subject: "LKG", name: "N. KAVITHA" },
-  { subject: "UKG", name: "P. MALAVIKA" },
-  { subject: "Tamil", name: "S. Nithya" },
-  { subject: "English", name: "M. Dhivya" },
-  { subject: "Mathematics", name: "A. Amrin Begum" },
-  { subject: "Science", name: "S. Shalini" },
-  { subject: "Social Studies", name: "M. Dhivya, S. Nithya" },
-  { subject: "Hindi", name: "P. Lency Subha" },
-  { subject: "Bharatanatyam", name: "Rani" },
-  { subject: "Karate, Silambam & Yoga", name: "K. Varathan" },
-];
+import { useRef } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { teachers } from "@/app/about/teachers";
+import styles from "@/app/about/about.module.css";
 
 export function TeacherCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [index, setIndex] = useState(0);
-  const [step, setStep] = useState(0);
-  const [animate, setAnimate] = useState(true);
+  const track = useRef<HTMLDivElement>(null);
 
-  // Measure one card plus the gap between cards.
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    const measure = () => {
-      const card = track.querySelector<HTMLElement>(".teacher-card");
-      if (!card) return;
-
-      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      setStep(card.getBoundingClientRect().width + gap);
-    };
-
-    measure();
-
-    const observer = new ResizeObserver(measure);
-    observer.observe(track);
-
-    return () => observer.disconnect();
-  }, []);
-
-  // Move one card every 3 seconds.
-  useEffect(() => {
-    if (index === teachers.length) {
-      const resetTimer = window.setTimeout(() => {
-        setAnimate(false);
-        setIndex(0);
-
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => setAnimate(true));
-        });
-      }, 650);
-
-      return () => window.clearTimeout(resetTimer);
-    }
-
-    const timer = window.setTimeout(() => {
-      setIndex((current) => current + 1);
-    }, 3000);
-
-    return () => window.clearTimeout(timer);
-  }, [index]);
-
-  const loopTeachers = [...teachers, ...teachers.slice(0, 3)];
+  function move(direction: number) {
+    const row = track.current;
+    if (!row) return;
+    const step = row.children[1].getBoundingClientRect().left - row.children[0].getBoundingClientRect().left;
+    const end = row.scrollWidth - row.clientWidth;
+    let left = row.scrollLeft + direction * step;
+    if (direction > 0 && row.scrollLeft >= end - 1) left = 0;
+    if (direction < 0 && row.scrollLeft <= 1) left = end;
+    row.scrollTo({ left });
+  }
 
   return (
-    <div className="teachers-viewport">
-      <div
-        ref={trackRef}
-        className="teachers-track"
-        style={{
-          transform: `translate3d(-${index * step}px, 0, 0)`,
-          transition: animate ? "transform 650ms ease-in-out" : "none",
-        }}
-      >
-        {loopTeachers.map((teacher, cardIndex) => (
-          <article className="teacher-card" key={cardIndex}>
-            <span className="teacher-number">
-              {String((cardIndex % teachers.length) + 1).padStart(2, "0")}
-            </span>
-
-            <div className="teacher-decoration">
-              {teacher.name.charAt(0)}
-            </div>
-
-            <p className="teacher-subject">{teacher.subject}</p>
-            <h3>{teacher.name}</h3>
+    <div className={styles.carousel}>
+      <div className={styles.controls}>
+        <button type="button" aria-label="Previous teacher" onClick={() => move(-1)}><ArrowLeft size={19} /></button>
+        <button type="button" aria-label="Next teacher" onClick={() => move(1)}><ArrowRight size={19} /></button>
+      </div>
+      <div className={styles.track} ref={track} tabIndex={0} role="region" aria-label="Teacher profiles">
+        {teachers.map(({ name, subject, detail }) => (
+          <article key={name}>
+            <span aria-hidden="true">{name.split(" ").slice(0, 2).map(word => word[0]).join("")}</span>
+            <h3>{name}</h3>
+            <strong>{subject}</strong>
+            <p>{detail}</p>
           </article>
         ))}
       </div>

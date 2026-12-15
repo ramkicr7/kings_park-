@@ -5,7 +5,7 @@ import { getAllActivitiesPhotos } from "@/lib/all-activities-gallery";
 
 export default function Page() {
   return (
-    <InnerPage title="Activities Gallery" eyebrow="Beyond Academics">
+    <InnerPage title="ECA &amp; CCA" eyebrow="Beyond Academics">
       <Suspense fallback={<div className="activity-gallery-loading" aria-label="Loading activities gallery" />}>
         <AllActivitiesGalleryContent />
       </Suspense>
@@ -20,7 +20,7 @@ async function AllActivitiesGalleryContent() {
     <section className="activity-gallery-section">
       <div className="container">
         <p className="activity-gallery-intro">
-          Explore the many ways our students learn, move and express themselves.
+          Our extracurricular and co-curricular activities give children time to practise yoga, learn languages and perform together.
         </p>
         <ActivityPhotoGallery
           title="All Activities"
