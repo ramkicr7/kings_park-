@@ -21,6 +21,7 @@ export default function Page() {
     <InnerPage
       title="Begin Your Child's Learning Journey"
       eyebrow="Admissions"
+      mainClassName="admissions-page"
       mobileActionMode="admissions"
     >
       <AdmissionAssistanceOptions />

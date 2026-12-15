@@ -9,25 +9,30 @@ import type { ReactNode } from "react";
 export function InnerPage({
   title,
   eyebrow,
+  intro,
   children,
+  mainClassName,
   mobileActionMode = "default",
 }: {
   title: string;
   eyebrow: string;
+  intro?: ReactNode;
   children?: ReactNode;
+  mainClassName?: string;
   mobileActionMode?: "default" | "admissions";
 }) {
   return (
     <>
       <SiteHeader />
 
-      <main>
+      <main className={mainClassName}>
         <section className="inner-hero">
           <div className="container">
             <p className="section-kicker" style={{ color: "#F5C928" }}>
               {eyebrow}
             </p>
             <h1>{title}</h1>
+            {intro}
           </div>
         </section>
 

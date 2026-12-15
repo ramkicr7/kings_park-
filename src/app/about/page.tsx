@@ -6,7 +6,6 @@ import { SiteFooter } from "@/components/site-footer";
 import { MobileActionBar } from "@/components/mobile-action-bar";
 import { TeacherCarousel } from "@/components/teacher-carousel";
 import { SchoolFigures } from "./school-figures";
-import { teachers } from "./teachers";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
@@ -14,14 +13,9 @@ export const metadata: Metadata = {
   description: "Meet the founders and teachers of King's Park Nursery and Primary School, serving families in Ennore, Chennai since 2004.",
 };
 
-const happyFamilies: number | null = null;
-
 export default function Page() {
   const figures = [
-    { label: "Years in education", value: 20, suffix: "+" },
-    { label: "Teachers", value: teachers.length },
-    { label: "Primary classes", value: 5 },
-    ...(happyFamilies ? [{ label: "Happy families", value: happyFamilies, suffix: "+" }] : []),
+    { label: "Years", value: 20, suffix: "+" },
   ];
 
   return (
@@ -30,20 +24,11 @@ export default function Page() {
       <main className={styles.about}>
         <section className={styles.intro}>
           <div className={`container ${styles.split}`}>
-            <div>
+            <div className={styles.introCopy}>
               <p className={styles.kicker}>About us &middot; Ennore, Chennai</p>
               <h1>Growing up at <em>King&apos;s Park</em></h1>
-              <p>
-                Since 2004, King&apos;s Park Nursery and Primary School has welcomed
-                children from Ennore and nearby neighbourhoods. From the first days
-                of kindergarten to Class V, our teachers help children find their
-                voice, make friends and learn to ask good questions.
-              </p>
               <SchoolFigures figures={figures} />
               <a className={styles.jump} href="#teachers">Meet our teachers <ArrowDown size={16} /></a>
-            </div>
-            <div className={styles.photo}>
-              <Image src="/images/school%201.jpeg" alt="Children playing together in the school playground" fill sizes="(max-width: 800px) 100vw, 510px" priority />
             </div>
           </div>
         </section>

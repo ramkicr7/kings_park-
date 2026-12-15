@@ -29,14 +29,9 @@ export function HomeHero() {
         loop
         playsInline
         preload="metadata"
-        poster="/nursery.jpg"
         aria-hidden="true"
       >
-        <source
-          src="/nursery.mp4"
-          type="video/mp4"
-          media="(prefers-reduced-motion: no-preference)"
-        />
+        <source src="/vedios/home%20page%20vedio.mp4" type="video/mp4" />
       </video>
       <div className="hero-overlay" />
       <div className="container hero-content">

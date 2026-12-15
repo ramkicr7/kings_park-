@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { AcademicsReveal } from "@/components/academics-reveal";
 import { HomeHero } from "@/components/home-hero";
 import { MobileActionBar } from "@/components/mobile-action-bar";
 import { SiteFooter } from "@/components/site-footer";
@@ -30,6 +31,36 @@ const experiences = [
     detail: "Make memories while learning together",
     image: "/images/little%20movements/cultural%20celebration%20.jpeg",
     href: "/school-life",
+  },
+];
+
+const activities: { title: string; image: string; text?: string }[] = [
+  {
+    title: "Karate",
+    text: "Build discipline, coordination and confidence.",
+    image: "/images/beyond%20academics/karate.jpeg",
+  },
+  {
+    title: "Silambam",
+    image: "/images/beyond%20academics/silambam.jpeg",
+  },
+  {
+    title: "Yoga",
+    text: "Make time for balance, movement and wellbeing.",
+    image: "/images/beyond%20academics/yoga.jpeg",
+  },
+  {
+    title: "English Speaking",
+    image: "/images/beyond%20academics/english%20speaking.jpeg",
+  },
+  {
+    title: "Hindi Classes",
+    image: "/images/beyond%20academics/hindi%20class.jpeg",
+  },
+  {
+    title: "Creative expression",
+    text: "Explore ideas through art, culture and performance.",
+    image: "/images/little%20movements/creative%20learning.jpeg",
   },
 ];
 
@@ -147,7 +178,7 @@ export default function Home() {
                 View academics <ArrowRight size={17} />
               </Link>
             </div>
-            <div className="programme-grid">
+            <AcademicsReveal>
               <article className="programme-card">
                 <div className="programme-image nursery-image">
                   <Image
@@ -159,7 +190,6 @@ export default function Home() {
                   <span>Nursery</span>
                 </div>
                 <div className="programme-body">
-                  <span className="programme-number">01</span>
                   <h3>Nursery</h3>
                   <p>
                     Playful early learning that builds curiosity, communication
@@ -178,7 +208,6 @@ export default function Home() {
                   <span>Classes I to V</span>
                 </div>
                 <div className="programme-body">
-                  <span className="programme-number">02</span>
                   <h3>Primary Education</h3>
                   <p>
                     Strong academic foundations, independent thinking and
@@ -186,7 +215,7 @@ export default function Home() {
                   </p>
                 </div>
               </article>
-            </div>
+            </AcademicsReveal>
             <Link className="button button-gold academics-mobile-link" href="/academics">
               View academics <ArrowRight size={17} />
             </Link>
@@ -204,37 +233,35 @@ export default function Home() {
                 Explore activities <ArrowRight size={17} />
               </Link>
             </div>
-            <div className="activity-grid">
-              {[
-                {
-                  title: "Karate",
-                  text: "Build discipline, coordination and confidence.",
-                  image: "/images/beyond%20academics/karate.jpeg",
-                },
-                {
-                  title: "Yoga",
-                  text: "Make time for balance, movement and wellbeing.",
-                  image: "/images/beyond%20academics/yoga.jpeg",
-                },
-                {
-                  title: "Creative expression",
-                  text: "Explore ideas through art, culture and performance.",
-                  image: "/images/little%20movements/creative%20learning.jpeg",
-                },
-              ].map(({ title, text, image }) => (
-                <article className="activity-card" key={title}>
-                  <div className="activity-image">
-                    <Image
-                      src={image}
-                      alt={`${title} at King's Park`}
-                      fill
-                      sizes="(max-width: 600px) 50vw, 30vw"
-                    />
+            <div
+              className="activity-grid home-activities-marquee"
+              role="region"
+              aria-label="King's Park activities"
+            >
+              <div className="home-activities-track">
+                {[0, 1].map((group) => (
+                  <div
+                    className="home-activities-group"
+                    key={group}
+                    aria-hidden={group === 1}
+                  >
+                    {activities.map(({ title, text, image }) => (
+                      <article className="activity-card" key={title}>
+                        <div className="activity-image">
+                          <Image
+                            src={image}
+                            alt={group === 1 ? "" : `${title} at King's Park`}
+                            fill
+                            sizes="(max-width: 760px) 78vw, 30vw"
+                          />
+                          <h3 className="activity-image-title">{title}</h3>
+                        </div>
+                        {text && <p>{text}</p>}
+                      </article>
+                    ))}
                   </div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </article>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         </section>

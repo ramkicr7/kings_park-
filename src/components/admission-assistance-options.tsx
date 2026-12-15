@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import {
   ArrowRight,
@@ -28,6 +29,8 @@ const requestOptions = [
     title: "School Tour",
     description:
       "Explore our campus, classrooms and facilities to experience the learning environment at King's Park.",
+    image: "/images/admissions/school%20tour.jpeg",
+    imageAlt: "King's Park school campus",
     button: "Schedule a Visit",
     Icon: School,
   },
@@ -36,6 +39,8 @@ const requestOptions = [
     title: "Meet Our Team",
     description:
       "Connect with our admission team and teachers to discuss your child's educational journey.",
+    image: "/images/admissions/our%20team.jpeg",
+    imageAlt: "Teachers meeting to discuss students' learning",
     button: "Book a Meeting",
     Icon: UsersRound,
   },
@@ -126,8 +131,16 @@ export function AdmissionAssistanceOptions() {
         </div>
 
         <div className="admission-assistance-grid">
-          {requestOptions.map(({ kind, title, description, button, Icon }) => (
+          {requestOptions.map(({ kind, title, description, image, imageAlt, button, Icon }) => (
             <article className="admission-assistance-card" key={kind}>
+              <Image
+                className="admission-assistance-image"
+                src={image}
+                alt={imageAlt}
+                width={640}
+                height={360}
+                sizes="(max-width: 760px) calc(100vw - 84px), (max-width: 900px) calc(50vw - 58px), (max-width: 1228px) calc(33vw - 56px), 342px"
+              />
               <div className="admission-assistance-icon"><Icon size={23} strokeWidth={1.7} /></div>
               <h3>{title}</h3>
               <p>{description}</p>
@@ -180,6 +193,14 @@ export function AdmissionAssistanceOptions() {
           ))}
 
           <article className="admission-assistance-card admission-assistance-card-enquiry">
+            <Image
+              className="admission-assistance-image"
+              src="/images/admissions/admission%20enquiry.jpeg"
+              alt="A family meeting with the school's admissions team"
+              width={640}
+              height={360}
+              sizes="(max-width: 760px) calc(100vw - 84px), (max-width: 900px) calc(100vw - 48px), (max-width: 1228px) calc(33vw - 56px), 342px"
+            />
             <div className="admission-assistance-icon"><ClipboardList size={23} strokeWidth={1.7} /></div>
             <h3>Admission Enquiry</h3>
             <p>Get complete information about admissions, available classes and the enrolment process.</p>
