@@ -1,5 +1,5 @@
-
 "use client";
+import Image from "next/image";
 
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
@@ -61,7 +61,9 @@ export function HeroSlider() {
       aria-label="School highlights"
     >
       <div className="hero-photo">
-        <img
+        <Image
+          fill
+          sizes="100vw"
           key={slide.image}
           src={slide.image}
           alt="King's Park Nursery and Primary School"
@@ -100,10 +102,7 @@ export function HeroSlider() {
                 {slide.secondary.label}
               </a>
             ) : (
-              <Link
-                className="button button-ghost"
-                href={slide.secondary.href}
-              >
+              <Link className="button button-ghost" href={slide.secondary.href}>
                 {slide.secondary.label}
               </Link>
             )}
@@ -115,9 +114,7 @@ export function HeroSlider() {
         <button
           type="button"
           aria-label="Previous slide"
-          onClick={() =>
-            setIndex((index - 1 + slides.length) % slides.length)
-          }
+          onClick={() => setIndex((index - 1 + slides.length) % slides.length)}
         >
           <ChevronLeft />
         </button>
@@ -145,9 +142,7 @@ export function HeroSlider() {
         <button
           type="button"
           aria-label="Next slide"
-          onClick={() =>
-            setIndex((index + 1) % slides.length)
-          }
+          onClick={() => setIndex((index + 1) % slides.length)}
         >
           <ChevronRight />
         </button>

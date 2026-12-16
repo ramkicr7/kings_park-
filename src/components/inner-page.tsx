@@ -1,6 +1,6 @@
+import { PageMain } from "./motion";
+import Image from "next/image";
 
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { MobileActionBar } from "./mobile-action-bar";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
@@ -8,6 +8,7 @@ import type { ReactNode } from "react";
 
 export function InnerPage({
   title,
+  cover,
   eyebrow,
   intro,
   children,
@@ -15,9 +16,10 @@ export function InnerPage({
   mobileActionMode = "default",
 }: {
   title: string;
+  cover?: string;
   eyebrow: string;
   intro?: ReactNode;
-  children?: ReactNode;
+  children: ReactNode;
   mainClassName?: string;
   mobileActionMode?: "default" | "admissions";
 }) {
@@ -25,33 +27,29 @@ export function InnerPage({
     <>
       <SiteHeader />
 
-      <main className={mainClassName}>
+      <PageMain className={mainClassName}>
         <section className="inner-hero">
-          <div className="container">
-            <p className="section-kicker" style={{ color: "#F5C928" }}>
-              {eyebrow}
-            </p>
-            <h1>{title}</h1>
-            {intro}
+          <div className={cover ? "container covered" : "container"}>
+            <div>
+              <p className="section-kicker">{eyebrow}</p>
+              <h1>{title}</h1>
+              {intro}
+            </div>
+            {cover && (
+              <div className="cover">
+                <Image
+                  src={cover}
+                  alt=""
+                  fill
+                  sizes="(max-width:760px) 90vw, 420px"
+                />
+              </div>
+            )}
           </div>
         </section>
 
-        {children ?? (
-          <section className="placeholder-page">
-            <div>
-              <h2>Information Under Preparation</h2>
-              <p>
-                This page is part of the approved website structure. Its
-                content, approved photographs and school information will be
-                added before launch.
-              </p>
-              <Link className="text-link" href="/admissions">
-                Admission Enquiries <ArrowRight size={17} />
-              </Link>
-            </div>
-          </section>
-        )}
-      </main>
+        {children}
+      </PageMain>
 
       <SiteFooter />
       <MobileActionBar mode={mobileActionMode} />

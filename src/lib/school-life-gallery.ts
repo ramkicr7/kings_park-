@@ -22,7 +22,10 @@ export async function getSchoolLifePhotos(): Promise<ActivityPhoto[]> {
     }
 
     for (const entry of entries) {
-      if (!entry.isFile() || !imageExtensions.has(path.extname(entry.name).toLowerCase())) {
+      if (
+        entry.isDirectory() ||
+        !imageExtensions.has(path.extname(entry.name).toLowerCase())
+      ) {
         continue;
       }
 
@@ -32,6 +35,9 @@ export async function getSchoolLifePhotos(): Promise<ActivityPhoto[]> {
   }
 
   return [...photos.values()].sort((a, b) =>
-    a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }),
+    a.name.localeCompare(b.name, undefined, {
+      numeric: true,
+      sensitivity: "base",
+    }),
   );
 }

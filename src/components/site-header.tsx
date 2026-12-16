@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ChevronDown,
+  ArrowUpRight,
   Clock,
   Mail,
   MapPin,
@@ -12,12 +13,20 @@ import {
   Phone,
   X,
 } from "lucide-react";
+
 import { useState } from "react";
 
 const navItems = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Academics", href: "/academics", menu: [{ label: "Nursery Education", href: "/academics/nursery" }, { label: "Primary Education", href: "/academics/primary" }] },
+  {
+    label: "Academics",
+    href: "/academics",
+    menu: [
+      { label: "Nursery Education", href: "/academics/nursery" },
+      { label: "Primary Education", href: "/academics/primary" },
+    ],
+  },
   { label: "ECA & CCA", href: "/activities" },
   { label: "Admissions", href: "/admissions" },
   { label: "Careers", href: "/careers" },
@@ -33,10 +42,18 @@ export function SiteHeader() {
       <div className="topbar">
         <div className="container topbar-inner">
           <div className="topbar-items">
-            <span><MapPin size={14} /> 8th Street, Ennore</span>
-            <a href="tel:+918270661421"><Phone size={14} /> +91 8270661421</a>
-            <a aria-label="Email the school" href="mailto:kpsennore@gmail.com"><Mail size={14} /> <span>kpsennore@gmail.com</span></a>
-            <span className="topbar-hours"><Clock size={14} /> Mon-Sat, 9 AM-4 PM</span>
+            <span>
+              <MapPin size={14} /> 8th Street, Ennore
+            </span>
+            <a href="tel:+918270661421">
+              <Phone size={14} /> +91 8270661421
+            </a>
+            <a aria-label="Email the school" href="mailto:kpsennore@gmail.com">
+              <Mail size={14} /> <span>kpsennore@gmail.com</span>
+            </a>
+            <span className="topbar-hours">
+              <Clock size={14} /> Mon-Sat, 9 AM-4 PM
+            </span>
             <a
               className="topbar-instagram"
               href={instagramUrl}
@@ -63,23 +80,37 @@ export function SiteHeader() {
             <div className="brand-copy">
               <strong>KING&apos;S PARK</strong>
               <span>NURSERY AND PRIMARY SCHOOL</span>
-              <small>Est. 2004</small>
             </div>
           </Link>
           <nav className="desktop-nav" aria-label="Primary navigation">
             {navItems.map((item) => (
               <div className="nav-item" key={item.label}>
-                <Link href={item.href}>{item.label}{item.menu && <ChevronDown size={13} />}</Link>
+                <Link href={item.href}>
+                  {item.label}
+                  {item.menu && <ChevronDown size={13} />}
+                </Link>
                 {item.menu && (
                   <div className="dropdown">
-                    {item.menu.map((sub) => <Link href={sub.href} key={sub.label}>{sub.label}</Link>)}
+                    {item.menu.map((sub) => (
+                      <Link href={sub.href} key={sub.label}>
+                        {sub.label}
+                      </Link>
+                    ))}
                   </div>
                 )}
               </div>
             ))}
           </nav>
-          <Link className="header-cta" href="/admissions">Apply for Admission</Link>
-          <button className="menu-button" type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={() => setOpen(!open)}>
+          <Link className="header-cta" href="/admissions">
+            Enquire now <ArrowUpRight size={17} />
+          </Link>
+          <button
+            className="menu-button"
+            type="button"
+            aria-label={open ? "Close navigation" : "Open navigation"}
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
             {open ? <X /> : <Menu />}
           </button>
         </div>
@@ -89,15 +120,45 @@ export function SiteHeader() {
               <div key={item.label}>
                 {item.menu ? (
                   <>
-                    <button type="button" onClick={() => setMobileMenu(mobileMenu === item.label ? null : item.label)}>
-                      {item.label}<ChevronDown size={16} />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setMobileMenu(
+                          mobileMenu === item.label ? null : item.label,
+                        )
+                      }
+                    >
+                      {item.label}
+                      <ChevronDown size={16} />
                     </button>
-                    {mobileMenu === item.label && <div className="mobile-submenu">{item.menu.map((sub) => <Link href={sub.href} key={sub.label} onClick={() => setOpen(false)}>{sub.label}</Link>)}</div>}
+                    {mobileMenu === item.label && (
+                      <div className="mobile-submenu">
+                        {item.menu.map((sub) => (
+                          <Link
+                            href={sub.href}
+                            key={sub.label}
+                            onClick={() => setOpen(false)}
+                          >
+                            {sub.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                   </>
-                ) : <Link href={item.href} onClick={() => setOpen(false)}>{item.label}</Link>}
+                ) : (
+                  <Link href={item.href} onClick={() => setOpen(false)}>
+                    {item.label}
+                  </Link>
+                )}
               </div>
             ))}
-            <Link className="mobile-cta" href="/admissions" onClick={() => setOpen(false)}>Apply for Admission</Link>
+            <Link
+              className="mobile-cta"
+              href="/admissions"
+              onClick={() => setOpen(false)}
+            >
+              Apply for Admission
+            </Link>
           </nav>
         )}
       </header>

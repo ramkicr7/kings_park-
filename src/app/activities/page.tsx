@@ -1,3 +1,9 @@
+import { ActivityGallerySection } from "@/components/activity-gallery-section";
+export const metadata = {
+  title: "ECA & CCA in Ennore",
+  description:
+    "Explore karate, yoga, language lessons and school celebrations at King's Park in Chennai.",
+};
 import { Suspense } from "react";
 import { ActivityPhotoGallery } from "@/components/activity-photo-gallery";
 import { InnerPage } from "@/components/inner-page";
@@ -8,15 +14,27 @@ export default function Page() {
     <InnerPage
       title="ECA &amp; CCA"
       eyebrow="Beyond Academics"
+      cover="/images/all activities/aa5.jpeg"
       mainClassName="beyond-academics-page"
       intro={
-        <p className="beyond-academics-intro">
-          Our extracurricular and co-curricular activities give children time to practise yoga, learn languages and perform together.
+        <p>
+          Our extracurricular and co-curricular activities give children time to
+          practise yoga, learn languages and perform together.
         </p>
       }
     >
-      <Suspense fallback={<div className="activity-gallery-loading" aria-label="Loading activities gallery" />}>
+      <Suspense
+        fallback={
+          <div
+            className="activity-gallery-loading"
+            aria-label="Loading activities gallery"
+          />
+        }
+      >
         <AllActivitiesGalleryContent />
+      </Suspense>
+      <Suspense fallback={null}>
+        <ActivityGallerySection />
       </Suspense>
     </InnerPage>
   );
@@ -28,6 +46,7 @@ async function AllActivitiesGalleryContent() {
   return (
     <section className="activity-gallery-section">
       <div className="container">
+        <h2 className="album">Clubs and classes</h2>
         <ActivityPhotoGallery
           title="All Activities"
           photos={photos}

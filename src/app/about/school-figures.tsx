@@ -3,16 +3,24 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./about.module.css";
 
-type Figure = { label: string; value: number; suffix?: string };
+import { teachers } from "./teachers";
 
-export function SchoolFigures({ figures }: { figures: Figure[] }) {
+export function SchoolFigures() {
+  const figures = [
+    { label: "Years of experience", value: 20, suffix: "+" },
+    { label: "Happy students", value: 650, suffix: "" },
+    { label: "Teachers", value: teachers.length, suffix: "" },
+  ];
   const list = useRef<HTMLDListElement>(null);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const element = list.current;
-    if (!element ||
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (
+      !element ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
 
     let frame: number;
     if (!("IntersectionObserver" in window)) {
@@ -38,16 +46,24 @@ export function SchoolFigures({ figures }: { figures: Figure[] }) {
   }, []);
 
   return (
-    <dl ref={list} className={styles.figures}>
-      {figures.map(({ label, value, suffix }) => (
-        <div key={label}>
-          <dt>{label}</dt>
-          <dd>
-            <span className={styles.total}>{value}{suffix}</span>
-            <span className={styles.animated} aria-hidden="true">{Math.round(value * progress).toLocaleString("en-IN")}{suffix}</span>
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <div className={styles.stats}>
+      <dl ref={list} className={styles.figures}>
+        {figures.map(({ label, value, suffix }) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>
+              <span className={styles.total}>
+                {value.toLocaleString("en-IN")}
+                {suffix}
+              </span>
+              <span className={styles.animated} aria-hidden="true">
+                {Math.round(value * progress).toLocaleString("en-IN")}
+                {suffix}
+              </span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }

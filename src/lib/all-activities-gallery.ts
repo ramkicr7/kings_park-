@@ -22,13 +22,17 @@ export async function getAllActivitiesPhotos(): Promise<ActivityPhoto[]> {
   return entries
     .filter(
       (entry) =>
-        entry.isFile() && imageExtensions.has(path.extname(entry.name).toLowerCase()),
+        !entry.isDirectory() &&
+        imageExtensions.has(path.extname(entry.name).toLowerCase()),
     )
     .map((entry) => ({
       src: `/images/all%20activities/${encodeURIComponent(entry.name)}`,
       name: path.parse(entry.name).name,
     }))
     .sort((a, b) =>
-      a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }),
+      a.name.localeCompare(b.name, undefined, {
+        numeric: true,
+        sensitivity: "base",
+      }),
     );
 }

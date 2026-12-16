@@ -21,11 +21,15 @@ export default function Page() {
     <InnerPage
       title="Begin Your Child's Learning Journey"
       eyebrow="Admissions"
+      cover="/images/admissions/our team.jpeg"
       mainClassName="admissions-page"
       mobileActionMode="admissions"
     >
       <AdmissionAssistanceOptions />
-      <section className="admission-enquiry-section" id="admission-enquiry-form">
+      <section
+        className="admission-enquiry-section"
+        id="admission-enquiry-form"
+      >
         <div className="container admission-enquiry-layout">
           <div className="admission-enquiry-intro">
             <p className="section-kicker">Admission Enquiry</p>
@@ -34,18 +38,34 @@ export default function Page() {
               Share a few details and our school team will get back to you about
               the right learning journey for your child.
             </p>
-            <div className="admission-contact-links" aria-label="School admission contact details">
+            <div
+              className="admission-contact-links"
+              aria-label="School admission contact details"
+            >
               <a href="tel:+918270661421">
                 <Phone size={18} />
-                <span><strong>Call Support</strong><small>+91 8270661421</small></span>
+                <span>
+                  <strong>Call Support</strong>
+                  <small>+91 8270661421</small>
+                </span>
               </a>
-              <a href={admissionWhatsAppUrl} target="_blank" rel="noopener noreferrer">
+              <a
+                href={admissionWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <MessageCircle size={18} />
-                <span><strong>WhatsApp Support</strong><small>+91 7989086003</small></span>
+                <span>
+                  <strong>WhatsApp Support</strong>
+                  <small>+91 7989086003</small>
+                </span>
               </a>
               <a href="mailto:kpsennore@gmail.com">
                 <Mail size={18} />
-                <span><strong>Email</strong><small>kpsennore@gmail.com</small></span>
+                <span>
+                  <strong>Email</strong>
+                  <small>kpsennore@gmail.com</small>
+                </span>
               </a>
             </div>
           </div>

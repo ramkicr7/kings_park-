@@ -65,7 +65,7 @@ export async function getActivityGallery(
 
     for (const entry of entries) {
       const extension = path.extname(entry.name).toLowerCase();
-      if (!entry.isFile() || !imageExtensions.has(extension)) continue;
+      if (entry.isDirectory() || !imageExtensions.has(extension)) continue;
 
       const src = `/images/activities/${encodePathSegment(folder)}/${encodePathSegment(entry.name)}`;
       photosByPath.set(src, { src, name: path.parse(entry.name).name });
@@ -75,7 +75,10 @@ export async function getActivityGallery(
   return {
     ...category,
     photos: [...photosByPath.values()].sort((a, b) =>
-      a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }),
+      a.name.localeCompare(b.name, undefined, {
+        numeric: true,
+        sensitivity: "base",
+      }),
     ),
   };
 }
