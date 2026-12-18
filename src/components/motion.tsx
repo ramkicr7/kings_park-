@@ -158,7 +158,7 @@ export function PageMain({
           if (e.pointerType !== "mouse" || !(e.target instanceof Element))
             return;
           const card = e.target.closest<HTMLElement>(
-            ".study,.celebration-card,.activity-photo-tile",
+            ".study,.celebration-card,.activity-photo-tile,.beyond-academics-page .cover",
           );
           const portrait = root.querySelector<HTMLElement>(".portrait");
           const el = card ?? (e.target.closest(".morning") ? portrait : null);
@@ -204,6 +204,7 @@ export function Film({
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, set] = useState(false);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     const video = ref.current!;
     const intro = video.closest(".morning,[data-play-after-entry]");
@@ -254,7 +255,7 @@ export function Film({
         playsInline
         loop
         poster={poster}
-        preload={featured ? "metadata" : "none"}
+        preload="none"
         onTimeUpdate={
           featured
             ? ({ currentTarget: v }) => {
@@ -268,16 +269,33 @@ export function Film({
         }
         src={src}
         ref={ref}
-        onPlaying={() => set(true)}
+        onError={() => {
+          setFailed(true);
+          set(false);
+        }}
+        onPlaying={() => {
+          setFailed(false);
+          set(true);
+        }}
         onPause={() => set(false)}
         aria-hidden="true"
       />
+      {failed && (
+        <span role="status" className="film-error">
+          Video unavailable
+        </span>
+      )}
       <button
         aria-label={
-          playing ? "Pause background video" : "Play background video"
+          failed
+            ? "Retry video"
+            : playing
+              ? "Pause background video"
+              : "Play background video"
         }
         onClick={() => {
           const video = ref.current!;
+          if (video.error) video.load();
           if (video.paused) {
             delete video.dataset.paused;
             void video.play().catch(() => {});

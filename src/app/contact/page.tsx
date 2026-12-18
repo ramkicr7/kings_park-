@@ -1,6 +1,6 @@
 ﻿import { InnerPage } from "@/components/inner-page";
 import Link from "next/link";
-import Image from "next/image";
+import { AdmissionEnquiryForm } from "@/components/admission-enquiry-form";
 export const metadata = {
   title: "Contact our school",
   description:
@@ -18,15 +18,7 @@ export default function Page() {
         </p>
       }
     >
-      <section className="container chapter duo">
-        <div className="campus">
-          <Image
-            src="/images/school 1.jpeg"
-            alt="School courtyard"
-            fill
-            sizes="(max-width:800px) 95vw, 560px"
-          />
-        </div>
+      <section className="container chapter admission-enquiry-layout">
         <div>
           <h2>Visit the school office</h2>
           <p>
@@ -46,6 +38,7 @@ export default function Page() {
             Get directions ↗
           </Link>
         </div>
+        <AdmissionEnquiryForm contact />
       </section>
     </InnerPage>
   );

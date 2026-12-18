@@ -1,4 +1,5 @@
-﻿import type { Metadata } from "next";
+﻿import { film as footage } from "@/lib/films";
+import type { Metadata } from "next";
 import Image from "next/image";
 import { MapPin, Phone, ArrowDown } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
@@ -23,20 +24,23 @@ export default function Page() {
         <section className={styles.intro}>
           <div className={`container ${styles.split}`}>
             <div data-intro-copy className={styles.introCopy}>
-              <p className={styles.kicker}>About us &middot; Ennore, Chennai</p>
+              <p className={styles.kicker}>
+                Ennore, Chennai &middot; Est. 2004
+              </p>
               <h1>
-                Growing up at <em>King&apos;s Park</em>
+                About <span>King&apos;s Park</span>
               </h1>
               <p className={styles.lead}>
-                Since 2004, we have welcomed families from Ennore. Today, 650
-                children learn and play here, from nursery to Class V.
+                Our school in Ennore is home to 650 children from Nursery to
+                Class V. A typical day brings together reading, maths, music and
+                time to play.
               </p>
               <a className={styles.jump} href="#teachers">
                 Meet our teachers <ArrowDown size={16} />
               </a>
             </div>
             <div data-feature className={styles.feature}>
-              <Film featured src="/guidance.mp4" poster="/guidance.jpg" />
+              <Film featured {...footage("classmates")} />
             </div>
           </div>
           <div className="container">
@@ -48,18 +52,9 @@ export default function Page() {
           className={`container ${styles.story}`}
           aria-labelledby="founder"
         >
-          <div className={styles.seal}>
-            <Image
-              src="/kings-park-logo.jpeg"
-              width={152}
-              height={152}
-              alt="King's Park school crest"
-            />
-            <span>Established 2004</span>
-          </div>
           <div>
-            <p className={styles.kicker}>Our co-founder</p>
-            <h2 id="founder">Loganayagi</h2>
+            <p className={styles.kicker}>Our beginnings</p>
+            <h2 id="founder">Our vision and mission</h2>
             <p>
               Loganayagi founded King&apos;s Park with Sugumar in 2004 in
               Ulaganathapuram, Ennore. They set out to serve local families
@@ -88,6 +83,16 @@ export default function Page() {
                 </p>
               </div>
             </div>
+          </div>
+          <div className={styles.seal}>
+            <Image
+              src="/kings-park-logo.jpeg"
+              width={152}
+              height={152}
+              alt="King's Park school crest"
+            />
+            <strong>Loganayagi</strong>
+            <span>Co-founder · 2004</span>
           </div>
         </section>
 

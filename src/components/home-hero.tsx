@@ -1,4 +1,5 @@
 ﻿"use client";
+import { film as footage } from "@/lib/films";
 import { SchoolOpening, useSchoolOpening } from "./school-opening";
 import { Lettering } from "./lettering";
 import Link from "next/link";
@@ -9,9 +10,9 @@ import { Sunshine } from "./sunshine";
 import { Film } from "./motion";
 
 const films = [
-  { label: "School days", src: "/school-days.mp4" },
-  { label: "Teacher guidance", src: "/guidance.mp4" },
-  { label: "Animation", src: "/vedios/home%20page%20vedio.mp4" },
+  { label: "Colour", ...footage("paint") },
+  { label: "Patterns", ...footage("pencils") },
+  { label: "Art studio", ...footage("brush") },
 ];
 export function HomeHero() {
   const hero = useRef<HTMLElement>(null);
@@ -19,11 +20,14 @@ export function HomeHero() {
   useSchoolOpening(hero, replay);
   const dialog = useRef<HTMLDialogElement>(null);
   const film = useRef<HTMLVideoElement>(null);
+  const [failed, setFailed] = useState(false);
   const [selection, setSelection] = useState(0);
   function playFilm(index: number) {
+    setFailed(false);
     setSelection(index);
     const player = film.current;
     if (!player) return;
+    player.poster = films[index].poster;
     player.src = films[index].src;
     void player.play().catch(() => {});
   }
@@ -73,12 +77,12 @@ export function HomeHero() {
               <span>
                 <Play size={16} fill="currentColor" />
               </span>{" "}
-              Watch film
+              Watch art films
             </button>
           </div>
         </div>
         <div className="portrait">
-          <Film featured src="/school-days.mp4" poster="/school-days.jpg" />
+          <Film featured {...footage("welcome")} />
           <Sunshine />
           <svg
             className="flight"
@@ -131,13 +135,20 @@ export function HomeHero() {
         </button>
         <video
           ref={film}
+          onError={() => setFailed(true)}
+          muted
           controls
           playsInline
           preload="none"
           onEnded={() => {
-            if (selection === 0) playFilm(1);
+            if (selection < films.length - 1) playFilm(selection + 1);
           }}
         />
+        {failed && (
+          <p role="status" className="text-white">
+            Video unavailable. Select a film to try again.
+          </p>
+        )}
         <div className="screenings" role="group" aria-label="Select a film">
           {films.map(({ label }, i) => (
             <button

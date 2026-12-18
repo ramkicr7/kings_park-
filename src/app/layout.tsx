@@ -7,6 +7,8 @@ import "./globals.css";
 import "./school.css";
 import "pannellum/build/pannellum.css";
 import "./cinema.css";
+import "./red.css";
+import { SchoolBackdrop } from "@/components/school-backdrop";
 
 export const metadata: Metadata = {
   title: {
@@ -19,8 +21,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">
+    // Writing extensions add attributes to both root elements before hydration.
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -41,6 +44,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             }),
           }}
         />
+        <SchoolBackdrop />
         {children}
       </body>
     </html>

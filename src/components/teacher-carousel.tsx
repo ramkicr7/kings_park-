@@ -1,8 +1,8 @@
 ﻿"use client";
 
 import { useLocalPreview } from "./local-preview";
-import { useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
@@ -21,6 +21,13 @@ import {
 import { teachers } from "@/app/about/teachers";
 import styles from "@/app/about/about.module.css";
 
+const motionPreference = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)");
+function subscribeMotion(update: () => void) {
+  const query = motionPreference();
+  query.addEventListener("change", update);
+  return () => query.removeEventListener("change", update);
+}
 const subjects = [
   Blocks,
   Pencil,
@@ -33,14 +40,18 @@ const subjects = [
   Medal,
 ];
 export function TeacherCarousel() {
-  const reduced = useReducedMotion();
+  const reduced = useSyncExternalStore(
+    subscribeMotion,
+    () => motionPreference().matches,
+    () => false,
+  );
   const [still, setStill] = useState(false);
   const preview = useLocalPreview();
   const track = useRef<HTMLDivElement>(null);
 
   function move(direction: number) {
     const row = track.current;
-    if (!row) return;
+    if (!row || row.children.length < 2) return;
     const step =
       (row.children[1] as HTMLElement).offsetLeft -
       (row.children[0] as HTMLElement).offsetLeft;
@@ -51,6 +62,39 @@ export function TeacherCarousel() {
     row.scrollTo({ left });
   }
 
+  useEffect(() => {
+    const row = track.current;
+    if (!row || reduced || still) return;
+
+    let visible = false;
+    let timer: number | undefined;
+    function schedule() {
+      window.clearTimeout(timer);
+      if (!visible || document.hidden || row?.matches(":focus-within")) return;
+      timer = window.setTimeout(() => move(1), 4500);
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.intersectionRatio >= 0.35;
+        schedule();
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(row);
+    row.addEventListener("scroll", schedule);
+    row.addEventListener("focus", schedule);
+    row.addEventListener("blur", schedule);
+    document.addEventListener("visibilitychange", schedule);
+    return () => {
+      window.clearTimeout(timer);
+      observer.disconnect();
+      row.removeEventListener("scroll", schedule);
+      row.removeEventListener("focus", schedule);
+      row.removeEventListener("blur", schedule);
+      document.removeEventListener("visibilitychange", schedule);
+    };
+  }, [reduced, still]);
+
   return (
     <div className={styles.carousel}>
       <div className={styles.controls}>
@@ -58,7 +102,7 @@ export function TeacherCarousel() {
           <button
             type="button"
             aria-label={
-              still ? "Resume floating names" : "Pause floating names"
+              still ? "Resume teacher slideshow" : "Pause teacher slideshow"
             }
             onClick={() => setStill((v) => !v)}
           >

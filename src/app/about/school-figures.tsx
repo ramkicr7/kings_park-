@@ -3,13 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./about.module.css";
 
-import { teachers } from "./teachers";
-
 export function SchoolFigures() {
   const figures = [
     { label: "Years of experience", value: 20, suffix: "+" },
     { label: "Happy students", value: 650, suffix: "" },
-    { label: "Teachers", value: teachers.length, suffix: "" },
+    { label: "Primary grades", value: 5, suffix: "" },
   ];
   const list = useRef<HTMLDListElement>(null);
   const [progress, setProgress] = useState(0);

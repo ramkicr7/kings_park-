@@ -1,8 +1,7 @@
+import { film as footage } from "@/lib/films";
 import { SchoolFigures } from "./about/school-figures";
-import { Exhibit } from "@/components/exhibit";
 import Link from "next/link";
 import { SchoolStory } from "@/components/school-story";
-import { Suspense } from "react";
 import {
   ArrowUpRight,
   BookOpen,
@@ -16,10 +15,6 @@ import { HomeHero } from "@/components/home-hero";
 import { MobileActionBar } from "@/components/mobile-action-bar";
 import { Programmes } from "@/components/programmes";
 import { Film, PageMain } from "@/components/motion";
-import {
-  ActivityGallerySection,
-  ActivityGalleryFallback,
-} from "@/components/activity-gallery-section";
 
 export default function Home() {
   return (
@@ -65,16 +60,13 @@ export default function Home() {
             Meet our teachers <ArrowUpRight />
           </Link>
         </SchoolStory>
-        <div className="container pb-12">
+        <div className="container pb-6">
           <SchoolFigures />
         </div>
         <div className="programme-band">
           <Programmes />
         </div>
-        <Exhibit />
-        <Suspense fallback={<ActivityGalleryFallback />}>
-          <ActivityGallerySection />
-        </Suspense>
+
         <section className="container chapter duo invitation">
           <div>
             <p className="tag">Admissions</p>
@@ -87,11 +79,26 @@ export default function Home() {
               Make an enquiry <ArrowUpRight />
             </Link>
           </div>
-          <Film
-            src="/story.mp4"
-            poster="/images/admissions/admission enquiry.jpeg"
-          />
+          <Film {...footage("join")} />
         </section>
+        <aside className="teach" id="teaching">
+          <div className="container">
+            <div>
+              <h2>Teach at King&apos;s Park</h2>
+              <p>
+                Interested in teaching Nursery to Class V? Email your
+                qualifications, preferred age group and classroom experience.
+                Please check for vacancies before visiting.
+              </p>
+            </div>
+            <a
+              className="pill"
+              href="mailto:kpsennore@gmail.com?subject=Teaching%20enquiry"
+            >
+              Email the office <ArrowUpRight />
+            </a>
+          </div>
+        </aside>
       </PageMain>
       <SiteFooter />
       <MobileActionBar />

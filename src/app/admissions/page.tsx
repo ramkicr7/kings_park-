@@ -1,3 +1,5 @@
+import { Film } from "@/components/motion";
+import { film } from "@/lib/films";
 import type { Metadata } from "next";
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import { AdmissionAssistanceOptions } from "@/components/admission-assistance-options";
@@ -19,24 +21,24 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <InnerPage
-      title="Begin Your Child's Learning Journey"
+      title="Admission enquiry"
       eyebrow="Admissions"
-      cover="/images/admissions/our team.jpeg"
       mainClassName="admissions-page"
       mobileActionMode="admissions"
     >
-      <AdmissionAssistanceOptions />
       <section
         className="admission-enquiry-section"
         id="admission-enquiry-form"
       >
         <div className="container admission-enquiry-layout">
-          <div className="admission-enquiry-intro">
-            <p className="section-kicker">Admission Enquiry</p>
-            <h2>We’re here to help you get started.</h2>
+          <div className="admission-film" data-feature>
+            <Film featured {...film("admissions")} />
+          </div>
+          <div data-intro-copy className="admission-enquiry-intro">
+            <h2>Plan your child’s admission</h2>
             <p>
-              Share a few details and our school team will get back to you about
-              the right learning journey for your child.
+              Choose a class and tell us when you would like to start. Ask about
+              age eligibility, fees, documents or a campus visit.
             </p>
             <div
               className="admission-contact-links"
@@ -72,6 +74,7 @@ export default function Page() {
           <AdmissionEnquiryForm />
         </div>
       </section>
+      <AdmissionAssistanceOptions />
     </InnerPage>
   );
 }

@@ -1,4 +1,5 @@
 ﻿"use client";
+import { film as footage } from "@/lib/films";
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -6,7 +7,7 @@ import { Film } from "./motion";
 import { Lettering } from "./lettering";
 import { assemble, landCard } from "./entrance";
 
-const title = "Growing up in Ennore";
+const title = "Our story in Ennore";
 
 export function SchoolStory({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
@@ -61,10 +62,10 @@ export function SchoolStory({ children }: { children: ReactNode }) {
       data-play-after-entry
     >
       <div className="school-reel">
-        <Film featured src="/courtyard.mp4" poster="/images/school 1.jpeg" />
+        <Film featured {...footage("school")} />
       </div>
       <div className="story-copy">
-        <p className="tag">Our school</p>
+        <p className="tag">Since 2004</p>
         <h2 aria-label={title}>
           <Lettering text={title} />
         </h2>

@@ -29,7 +29,7 @@ const navItems = [
   },
   { label: "ECA & CCA", href: "/activities" },
   { label: "Admissions", href: "/admissions" },
-  { label: "Careers", href: "/careers" },
+
   { label: "Contact Us", href: "/contact" },
 ];
 

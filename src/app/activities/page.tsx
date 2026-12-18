@@ -1,4 +1,6 @@
 import { ActivityGallerySection } from "@/components/activity-gallery-section";
+import { PhotoMotion } from "./photo-motion";
+import "./photos.css";
 export const metadata = {
   title: "ECA & CCA in Ennore",
   description:
@@ -13,14 +15,17 @@ export default function Page() {
   return (
     <InnerPage
       title="ECA &amp; CCA"
-      eyebrow="Beyond Academics"
+      eyebrow="Beyond the classroom"
       cover="/images/all activities/aa5.jpeg"
       mainClassName="beyond-academics-page"
       intro={
-        <p>
-          Our extracurricular and co-curricular activities give children time to
-          practise yoga, learn languages and perform together.
-        </p>
+        <>
+          <p>
+            From yoga on the lawn to silambam and stage performances, explore
+            what children do at King’s Park.
+          </p>
+          <PhotoMotion />
+        </>
       }
     >
       <Suspense
@@ -34,7 +39,7 @@ export default function Page() {
         <AllActivitiesGalleryContent />
       </Suspense>
       <Suspense fallback={null}>
-        <ActivityGallerySection />
+        <ActivityGallerySection compact />
       </Suspense>
     </InnerPage>
   );

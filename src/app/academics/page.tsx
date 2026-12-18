@@ -1,4 +1,5 @@
-﻿import { InnerPage } from "@/components/inner-page";
+import Image from "next/image";
+import { InnerPage } from "@/components/inner-page";
 import { Programmes } from "@/components/programmes";
 export const metadata = {
   title: "Academic programmes",
@@ -17,7 +18,28 @@ export default function Page() {
         </p>
       }
     >
-      <Programmes />
+      <Programmes academic />
+      <section className="dress">
+        <div className="container chapter">
+          <p className="tag">Creative expression</p>
+          <h2>Fancy dress at King&apos;s Park</h2>
+          <p>
+            Choosing a character and speaking in front of friends gives children
+            a playful way to practise new words.
+          </p>
+          <div className="costumes">
+            {[1, 2, 3].map((n) => (
+              <Image
+                key={n}
+                src={`/images/activities/fancy dress/fancy dress ${n}.jpeg`}
+                alt={`King’s Park fancy dress performance ${n}`}
+                width={420}
+                height={420}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
     </InnerPage>
   );
 }

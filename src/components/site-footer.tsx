@@ -1,3 +1,4 @@
+import { InstagramIcon, instagramUrl } from "./instagram";
 import Link from "next/link";
 import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
@@ -24,6 +25,25 @@ export function SiteFooter() {
             Established in 2004, serving young learners through quality
             education, dedicated teaching and genuine care.
           </p>
+          <div className="socials">
+            <a href={instagramUrl} aria-label="King’s Park on Instagram">
+              <InstagramIcon size={23} />
+            </a>
+            <a
+              href="https://www.facebook.com/search/pages/?q=Kings%20Park%20Nursery%20Primary%20School%20Ennore"
+              aria-label="Find King’s Park on Facebook"
+            >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M14 22V13h3l.5-3.5H14V7.2c0-1 .3-1.7 1.8-1.7H18V2.3C17.5 2.2 16.3 2 15 2c-3.1 0-5 1.9-5 5.2v2.3H7V13h3v9z" />
+              </svg>
+            </a>
+          </div>
         </div>
         <div>
           <h3>Explore</h3>
@@ -36,7 +56,7 @@ export function SiteFooter() {
         <div>
           <h3>Information</h3>
           <Link href="/admissions">Admissions</Link>
-          <Link href="/careers">Careers</Link>
+
           <Link href="/parent-corner">Parent Corner</Link>
           <Link href="/contact">Contact Us</Link>
         </div>

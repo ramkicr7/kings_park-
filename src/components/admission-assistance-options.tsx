@@ -39,7 +39,7 @@ const requestOptions = [
     title: "Meet Our Team",
     description:
       "Connect with our admission team and teachers to discuss your child's educational journey.",
-    image: "/images/admissions/our%20team.jpeg",
+    image: "/images/school%202.jpeg",
     imageAlt: "Teachers meeting to discuss students' learning",
     button: "Book a Meeting",
     Icon: UsersRound,
@@ -47,7 +47,8 @@ const requestOptions = [
 ];
 
 function createRequestWhatsAppUrl(kind: RequestKind, details: RequestDetails) {
-  const requestLabel = kind === "school-tour" ? "School tour request" : "Meeting request";
+  const requestLabel =
+    kind === "school-tour" ? "School tour request" : "Meeting request";
   const message = [
     `King's Park Nursery and Primary School — ${requestLabel}`,
     `Name: ${details.name}`,
@@ -68,7 +69,10 @@ export function AdmissionAssistanceOptions() {
     whatsAppUrl: string;
   } | null>(null);
 
-  async function submitRequest(event: FormEvent<HTMLFormElement>, kind: RequestKind) {
+  async function submitRequest(
+    event: FormEvent<HTMLFormElement>,
+    kind: RequestKind,
+  ) {
     event.preventDefault();
     if (submitting) return;
 
@@ -97,7 +101,10 @@ export function AdmissionAssistanceOptions() {
       const result = (await response.json()) as { message?: string };
 
       if (!response.ok) {
-        throw new Error(result.message || "We couldn’t send your request. Please try WhatsApp.");
+        throw new Error(
+          result.message ||
+            "We couldn’t send your request. Please try WhatsApp.",
+        );
       }
 
       setStatus({
@@ -123,7 +130,10 @@ export function AdmissionAssistanceOptions() {
   }
 
   return (
-    <section className="admission-assistance-section" aria-labelledby="admission-assistance-title">
+    <section
+      className="admission-assistance-section"
+      aria-labelledby="admission-assistance-title"
+    >
       <div className="container">
         <div className="admission-assistance-heading">
           <p className="section-kicker">Personal Support</p>
@@ -131,66 +141,100 @@ export function AdmissionAssistanceOptions() {
         </div>
 
         <div className="admission-assistance-grid">
-          {requestOptions.map(({ kind, title, description, image, imageAlt, button, Icon }) => (
-            <article className="admission-assistance-card" key={kind}>
-              <Image
-                className="admission-assistance-image"
-                src={image}
-                alt={imageAlt}
-                width={640}
-                height={360}
-                sizes="(max-width: 760px) calc(100vw - 84px), (max-width: 900px) calc(50vw - 58px), (max-width: 1228px) calc(33vw - 56px), 342px"
-              />
-              <div className="admission-assistance-icon"><Icon size={23} strokeWidth={1.7} /></div>
-              <h3>{title}</h3>
-              <p>{description}</p>
-              <button
-                className="admission-assistance-button"
-                type="button"
-                aria-expanded={activeRequest === kind}
-                onClick={() => {
-                  setActiveRequest(activeRequest === kind ? null : kind);
-                  setStatus(null);
-                }}
-              >
-                {button}<ArrowRight size={16} />
-              </button>
-
-              {activeRequest === kind && (
-                <form className="admission-request-form" onSubmit={(event) => void submitRequest(event, kind)}>
-                  <label>
-                    Your name
-                    <input name="name" autoComplete="name" required maxLength={100} />
-                  </label>
-                  <label>
-                    Contact number
-                    <input name="contactNumber" type="tel" autoComplete="tel" required minLength={7} maxLength={20} />
-                  </label>
-                  <label>
-                    Preferred {kind === "school-tour" ? "visit" : "meeting"} date
-                    <input name="preferredDate" type="date" required />
-                  </label>
-                  <label className="admission-honeypot" aria-hidden="true">
-                    Leave this field empty
-                    <input name="website" tabIndex={-1} autoComplete="off" />
-                  </label>
-                  <button className="button button-gold admission-request-submit" type="submit" disabled={submitting}>
-                    <Send size={15} />
-                    {submitting ? "Sending request…" : "Send Request"}
-                  </button>
-                </form>
-              )}
-
-              {status?.kind === kind && (
-                <div className={`admission-form-status admission-form-status-${status.type}`} role={status.type === "error" ? "alert" : "status"} aria-live="polite">
-                  <p>{status.message}</p>
-                  <a className="button admission-whatsapp" href={status.whatsAppUrl} target="_blank" rel="noopener noreferrer">
-                    <MessageCircle size={17} /> Send through WhatsApp
-                  </a>
+          {requestOptions.map(
+            ({ kind, title, description, image, imageAlt, button, Icon }) => (
+              <article className="admission-assistance-card" key={kind}>
+                <Image
+                  className="admission-assistance-image"
+                  src={image}
+                  alt={imageAlt}
+                  width={640}
+                  height={360}
+                  sizes="(max-width: 760px) calc(100vw - 84px), (max-width: 900px) calc(50vw - 58px), (max-width: 1228px) calc(33vw - 56px), 342px"
+                />
+                <div className="admission-assistance-icon">
+                  <Icon size={23} strokeWidth={1.7} />
                 </div>
-              )}
-            </article>
-          ))}
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <button
+                  className="admission-assistance-button"
+                  type="button"
+                  aria-expanded={activeRequest === kind}
+                  onClick={() => {
+                    setActiveRequest(activeRequest === kind ? null : kind);
+                    setStatus(null);
+                  }}
+                >
+                  {button}
+                  <ArrowRight size={16} />
+                </button>
+
+                {activeRequest === kind && (
+                  <form
+                    className="admission-request-form"
+                    onSubmit={(event) => void submitRequest(event, kind)}
+                  >
+                    <label>
+                      Your name
+                      <input
+                        name="name"
+                        autoComplete="name"
+                        required
+                        maxLength={100}
+                      />
+                    </label>
+                    <label>
+                      Contact number
+                      <input
+                        name="contactNumber"
+                        type="tel"
+                        autoComplete="tel"
+                        required
+                        minLength={7}
+                        maxLength={20}
+                      />
+                    </label>
+                    <label>
+                      Preferred {kind === "school-tour" ? "visit" : "meeting"}{" "}
+                      date
+                      <input name="preferredDate" type="date" required />
+                    </label>
+                    <label className="admission-honeypot" aria-hidden="true">
+                      Leave this field empty
+                      <input name="website" tabIndex={-1} autoComplete="off" />
+                    </label>
+                    <button
+                      className="button button-gold admission-request-submit"
+                      type="submit"
+                      disabled={submitting}
+                    >
+                      <Send size={15} />
+                      {submitting ? "Sending request…" : "Send Request"}
+                    </button>
+                  </form>
+                )}
+
+                {status?.kind === kind && (
+                  <div
+                    className={`admission-form-status admission-form-status-${status.type}`}
+                    role={status.type === "error" ? "alert" : "status"}
+                    aria-live="polite"
+                  >
+                    <p>{status.message}</p>
+                    <a
+                      className="button admission-whatsapp"
+                      href={status.whatsAppUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <MessageCircle size={17} /> Send through WhatsApp
+                    </a>
+                  </div>
+                )}
+              </article>
+            ),
+          )}
 
           <article className="admission-assistance-card admission-assistance-card-enquiry">
             <Image
@@ -201,11 +245,20 @@ export function AdmissionAssistanceOptions() {
               height={360}
               sizes="(max-width: 760px) calc(100vw - 84px), (max-width: 900px) calc(100vw - 48px), (max-width: 1228px) calc(33vw - 56px), 342px"
             />
-            <div className="admission-assistance-icon"><ClipboardList size={23} strokeWidth={1.7} /></div>
+            <div className="admission-assistance-icon">
+              <ClipboardList size={23} strokeWidth={1.7} />
+            </div>
             <h3>Admission Enquiry</h3>
-            <p>Get complete information about admissions, available classes and the enrolment process.</p>
-            <a className="admission-assistance-button" href="#admission-enquiry-form">
-              Enquire Now<ArrowRight size={16} />
+            <p>
+              Get complete information about admissions, available classes and
+              the enrolment process.
+            </p>
+            <a
+              className="admission-assistance-button"
+              href="#admission-enquiry-form"
+            >
+              Enquire Now
+              <ArrowRight size={16} />
             </a>
           </article>
         </div>

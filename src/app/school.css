@@ -282,7 +282,7 @@ main .inner-hero p:not(.section-kicker) {
   width: 100%;
   background: radial-gradient(
       ellipse 39px 23px at 50% 100%,
-      #ffefeb 98%,
+      #720d24 98%,
       transparent 100%
     )
     0 0/72px 26px repeat-x;
@@ -402,7 +402,6 @@ main .inner-hero p:not(.section-kicker) {
   border-radius: 23px;
   overflow: hidden;
 }
-.celebration-count,
 .celebration-arrow {
   border-radius: 30px;
   background: var(--accent);
@@ -604,5 +603,297 @@ main .inner-hero .covered :is(h1, p:not(.section-kicker)) {
   }
   .shortcuts a {
     font-size: 15px;
+  }
+}
+
+main {
+  background: #fff9ed;
+}
+main .sunrise,
+main .chapter,
+main .section.celebrations,
+main[class] .inner-hero,
+main .inner-hero,
+main .admission-enquiry-section,
+main .admission-assistance-section,
+main .activity-gallery-section {
+  padding-block: clamp(26px, 3.4vw, 52px);
+}
+main .programme-band,
+.dress,
+.admission-enquiry-section {
+  background: #e6f5ef;
+}
+main .invitation {
+  background: #fff9ed;
+}
+.teach {
+  background: #ffe3da;
+  padding-block: 28px;
+}
+.teach .container,
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.teach .container {
+  justify-content: space-between;
+}
+.teach p {
+  max-width: 68ch;
+  margin-top: 6px;
+}
+.teach h2,
+.admission-form-panel h2 {
+  font: 800 26px/1.15 var(--round);
+  color: var(--burgundy);
+  margin: 0;
+}
+.footer .socials a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #ffffff70;
+  border-radius: 50%;
+  margin: 6px 0;
+}
+.costumes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+.costumes img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 18px;
+  background: #fffcf5;
+}
+main .admission-form-panel {
+  background: white;
+  border-radius: 20px;
+  padding: clamp(18px, 3vw, 34px);
+  box-shadow: 0 8px 28px #5312250e;
+  min-width: 0;
+}
+main .admission-form-panel > p {
+  font-size: 14px;
+  margin: 8px 0 18px;
+}
+main .admission-form-grid {
+  gap: 16px;
+}
+main .admission-form-grid :is(input, textarea, select) {
+  border-radius: 10px;
+  font-size: 16px;
+  min-height: 46px;
+}
+main .admission-form-grid textarea {
+  min-height: 90px;
+}
+#admission-enquiry-form,
+#teaching {
+  scroll-margin-top: 110px;
+}
+@media (max-width: 640px) {
+  .costumes {
+    grid-template-columns: 1fr;
+  }
+  .costumes img {
+    aspect-ratio: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  main .admission-enquiry-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  main .admission-enquiry-layout .admission-form-panel {
+    order: -1;
+  }
+}
+
+.film-error {
+  position: absolute;
+  bottom: 18px;
+  left: 16px;
+  color: white;
+  background: #431529dd;
+  border-radius: 12px;
+  font-size: 13px;
+  padding: 6px 12px;
+  z-index: 2;
+}
+
+/* Keep the activity albums close to the introduction. */
+main.beyond-academics-page .inner-hero {
+  padding-block: 20px;
+  background: linear-gradient(105deg, #fff0ec, #fff5d9);
+}
+.beyond-academics-page .covered {
+  grid-template-columns: 1fr 37%;
+  gap: 24px;
+}
+.beyond-academics-page .cover {
+  width: 100%;
+  aspect-ratio: 2.2;
+  max-height: 210px;
+  transform: none;
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 3px white,
+    0 5px 14px #620e2012;
+}
+main.beyond-academics-page .inner-hero h1 {
+  font-size: clamp(36px, 4vw, 54px);
+  margin: 5px 0 8px;
+}
+main.beyond-academics-page .inner-hero .covered p:not(.section-kicker) {
+  max-width: 50ch;
+  font-size: clamp(15px, 1.3vw, 18px);
+  line-height: 1.45;
+}
+main.beyond-academics-page .activity-gallery-section {
+  padding-block: 22px 0;
+}
+main.beyond-academics-page .section.celebrations {
+  padding-block: 24px;
+}
+.beyond-academics-page .album {
+  margin: 0 0 14px;
+  font-size: clamp(26px, 2.6vw, 38px);
+  line-height: 1.12;
+}
+.beyond-academics-page :is(.activity-photo-grid, .celebration-grid) {
+  gap: clamp(9px, 1vw, 14px);
+}
+.beyond-academics-page :is(.activity-photo-tile, .celebration-card):hover {
+  transform: translateY(-2px);
+  rotate: none;
+}
+@media (min-width: 901px) {
+  .beyond-academics-page .activity-photo-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .beyond-academics-page .activity-photo-tile {
+    grid-column: span 3;
+  }
+  .beyond-academics-page
+    .activity-photo-tile:nth-last-child(3):nth-child(4n + 1),
+  .beyond-academics-page
+    .activity-photo-tile:nth-last-child(3):nth-child(4n + 1)
+    ~ button {
+    grid-column: span 4;
+  }
+}
+@media (max-width: 900px) {
+  .beyond-academics-page .activity-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .beyond-academics-page .activity-photo-tile:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    aspect-ratio: 2.35;
+  }
+  .beyond-academics-page .activity-photo-tile {
+    border-width: 2px;
+    border-radius: 14px;
+  }
+  .beyond-academics-page .photo-label {
+    padding: 24px 8px 8px;
+    font-size: clamp(13px, 2.6vw, 17px);
+    line-height: 1.15;
+  }
+}
+@media (max-width: 760px) {
+  .beyond-academics-page .covered {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .beyond-academics-page .cover {
+    aspect-ratio: 2.7;
+    max-height: 165px;
+  }
+  body:has(.beyond-academics-page) {
+    padding-bottom: calc(48px + env(safe-area-inset-bottom));
+  }
+  body:has(.beyond-academics-page) .mobile-action-bar {
+    height: calc(48px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -2px 10px #4713210c;
+  }
+  body:has(.beyond-academics-page) .mobile-action-bar a {
+    flex-direction: row;
+    gap: 5px;
+    font-size: 11px;
+  }
+  body:has(.beyond-academics-page .activity-lightbox) .mobile-action-bar {
+    display: none;
+  }
+}
+@media (min-width: 960px) and (max-width: 1100px) {
+  .beyond-academics-page .celebration-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .beyond-academics-page .celebration-card-copy {
+    padding: 12px;
+    gap: 6px;
+  }
+  .beyond-academics-page .celebration-card-copy h3 {
+    font-size: 16px;
+  }
+}
+@media (min-width: 600px) and (max-width: 959px) {
+  .beyond-academics-page .celebration-image {
+    aspect-ratio: 2;
+  }
+}
+
+.admissions-page .admission-enquiry-layout {
+  grid-template-areas: "film form" "details form";
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-rows: auto 1fr;
+  row-gap: 18px;
+}
+.admission-film {
+  grid-area: film;
+  min-width: 0;
+}
+.admission-film .film {
+  aspect-ratio: 16/9;
+  border-radius: 22px;
+  box-shadow:
+    0 0 0 2px #ffdd91,
+    0 10px 24px #52061738;
+}
+.admissions-page .admission-form-panel {
+  grid-area: form;
+}
+.admissions-page .admission-enquiry-intro {
+  grid-area: details;
+}
+@media (max-width: 900px) {
+  .admissions-page .admission-enquiry-layout {
+    grid-template-areas: "film" "form" "details";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+  .admission-film {
+    width: min(100%, 540px);
+    justify-self: center;
+  }
+  .admissions-page .admission-enquiry-section {
+    padding-top: 18px;
+  }
+  main.admissions-page .inner-hero {
+    padding-block: 16px;
+  }
+  main.admissions-page .inner-hero h1 {
+    margin: 6px 0 0;
+    font-size: clamp(30px, 7vw, 42px);
   }
 }

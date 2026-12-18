@@ -23,21 +23,25 @@ export function ActivityGalleryFallback() {
   );
 }
 
-export async function ActivityGallerySection() {
+export async function ActivityGallerySection({ compact = false }: { compact?: boolean }) {
   const galleries = await getAllActivityGalleries();
 
   return (
     <section className="section celebrations" aria-labelledby="celebrations-title">
       <div className="container">
-        <div className="section-heading">
-          <div>
-            <p className="section-kicker">School Activities &amp; Celebrations</p>
-            <h2 id="celebrations-title">ECA &amp; CCA Activities</h2>
+        {compact ? (
+          <h2 className="album" id="celebrations-title">School celebrations</h2>
+        ) : (
+          <div className="section-heading">
+            <div>
+              <p className="section-kicker">School Activities &amp; Celebrations</p>
+              <h2 id="celebrations-title">ECA &amp; CCA Activities</h2>
+            </div>
+            <p className="celebrations-intro">
+              Special moments, shared together and remembered for years to come.
+            </p>
           </div>
-          <p className="celebrations-intro">
-            Special moments, shared together and remembered for years to come.
-          </p>
-        </div>
+        )}
 
         <div className="celebration-grid">
           {galleries.map((gallery) => {
@@ -63,11 +67,6 @@ export async function ActivityGallerySection() {
                       <span>Photos coming soon</span>
                     </div>
                   )}
-                  <span className="celebration-count">
-                    {gallery.photos.length > 0
-                      ? `${gallery.photos.length} ${gallery.photos.length === 1 ? "photo" : "photos"}`
-                      : "Gallery"}
-                  </span>
                 </div>
                 <div className="celebration-card-copy">
                   <div>

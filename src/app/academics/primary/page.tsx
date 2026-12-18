@@ -1,4 +1,5 @@
-﻿import { InnerPage } from "@/components/inner-page";
+﻿import { film as footage } from "@/lib/films";
+import { InnerPage } from "@/components/inner-page";
 import Link from "next/link";
 import { Film } from "@/components/motion";
 export const metadata = {
@@ -19,7 +20,7 @@ export default function Page() {
       }
     >
       <section className="container chapter duo">
-        <Film src="/classroom.mp4" poster="/learning.png" />
+        <Film {...footage("study")} />
         <div>
           <h2>Finding a voice</h2>
           <p>

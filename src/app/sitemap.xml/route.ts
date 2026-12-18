@@ -12,7 +12,7 @@ export function GET(request: Request) {
     "/school-life",
     "/admissions",
     "/contact",
-    "/careers",
+
     "/parent-corner",
     "/gallery",
     ...activityCategories.map(({ slug }) => "/activities/" + slug),

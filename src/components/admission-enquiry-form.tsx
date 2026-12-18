@@ -16,21 +16,29 @@ const whatsappNumber = (
   process.env.NEXT_PUBLIC_SCHOOL_WHATSAPP_NUMBER || "917989086003"
 ).replace(/\D/g, "");
 
-function createWhatsAppUrl(details: EnquiryDetails) {
+function createWhatsAppUrl(details: EnquiryDetails, contact: boolean) {
   const message = [
-    "King's Park School admission enquiry",
-    `Applicant name: ${details.applicantName || "Not provided"}`,
-    `Parent/guardian name: ${details.parentName || "Not provided"}`,
+    contact ? "King’s Park school enquiry" : "King’s Park admission enquiry",
+    `${contact ? "Name" : "Applicant name"}: ${details.applicantName || "Not provided"}`,
+    contact
+      ? null
+      : `Parent/guardian name: ${details.parentName || "Not provided"}`,
     `Email: ${details.email || "Not provided"}`,
     `Mobile: ${details.mobile || "Not provided"}`,
-    `Class/grade: ${details.grade || "Not provided"}`,
+    `${contact ? "Topic" : "Class"}: ${details.grade || "Not provided"}`,
     `Enquiry: ${details.message || "Not provided"}`,
-  ].join("\n");
+  ]
+    .filter(Boolean)
+    .join("\n");
 
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
-export function AdmissionEnquiryForm() {
+export function AdmissionEnquiryForm({
+  contact = false,
+}: {
+  contact?: boolean;
+}) {
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<{
     type: "success" | "error";
@@ -55,18 +63,25 @@ export function AdmissionEnquiryForm() {
 
     setSubmitting(true);
     setStatus(null);
-    setWhatsAppUrl(createWhatsAppUrl(details));
+    setWhatsAppUrl(null);
 
     try {
       const response = await fetch("/api/admission-enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ requestType: "admission", ...details, website: formData.get("website") }),
+        body: JSON.stringify({
+          requestType: contact ? "contact" : "admission",
+          ...details,
+          website: formData.get("website"),
+        }),
       });
       const result = (await response.json()) as { message?: string };
 
       if (!response.ok) {
-        throw new Error(result.message || "We couldn’t send your enquiry. Please try WhatsApp.");
+        throw new Error(
+          result.message ||
+            "We couldn’t send your enquiry. Please try WhatsApp.",
+        );
       }
 
       setStatus({
@@ -75,6 +90,7 @@ export function AdmissionEnquiryForm() {
       });
       form.reset();
     } catch (error) {
+      setWhatsAppUrl(createWhatsAppUrl(details, contact));
       setStatus({
         type: "error",
         message:
@@ -89,41 +105,99 @@ export function AdmissionEnquiryForm() {
 
   return (
     <div className="admission-form-panel">
-      <form className="admission-form" onSubmit={handleSubmit}>
+      <h2>{contact ? "Send an enquiry" : "Child and parent details"}</h2>
+      <p>All fields are required unless marked optional.</p>
+      <form
+        onChange={() => {
+          setStatus(null);
+          setWhatsAppUrl(null);
+        }}
+        className="admission-form"
+        onSubmit={handleSubmit}
+      >
         <div className="admission-form-grid">
           <label>
-            Applicant name
-            <input name="applicantName" autoComplete="section-child name" required maxLength={100} />
+            {contact ? "Your name" : "Child’s name"}
+            <input
+              name="applicantName"
+              minLength={2}
+              autoComplete={contact ? "name" : "section-child name"}
+              required
+              maxLength={100}
+            />
           </label>
-          <label>
-            Parent/guardian name
-            <input name="parentName" autoComplete="name" maxLength={100} />
-          </label>
+          {!contact && (
+            <label>
+              Parent/guardian name
+              <input
+                name="parentName"
+                required
+                minLength={2}
+                autoComplete="name"
+                maxLength={100}
+              />
+            </label>
+          )}
           <label>
             Email address
-            <input name="email" type="email" autoComplete="email" required maxLength={254} />
+            <input
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              maxLength={254}
+            />
           </label>
           <label>
-            Mobile number
-            <input name="mobile" type="tel" autoComplete="tel" maxLength={20} />
+            Mobile number (optional)
+            <input
+              name="mobile"
+              type="tel"
+              pattern="(?:[+]91[ ]?)?[6-9][0-9]{9}"
+              title="Enter a 10-digit Indian mobile number, optionally starting with +91"
+              autoComplete="tel"
+              maxLength={20}
+            />
           </label>
           <label className="admission-form-wide">
-            Class/grade requested
+            {contact ? "Enquiry topic" : "Class requested"}
             <select name="grade" defaultValue="" required>
-              <option value="" disabled>Select a class</option>
-              <option>Nursery</option>
-              <option>LKG</option>
-              <option>UKG</option>
-              <option>Class I</option>
-              <option>Class II</option>
-              <option>Class III</option>
-              <option>Class IV</option>
-              <option>Class V</option>
+              <option value="" disabled>
+                {contact ? "Select a topic" : "Select a class"}
+              </option>
+              {contact ? (
+                [
+                  "Admissions",
+                  "Campus visit",
+                  "Academics",
+                  "School office",
+                  "Other",
+                ].map((topic) => <option key={topic}>{topic}</option>)
+              ) : (
+                <>
+                  <option>Nursery</option>
+                  <option>LKG</option>
+                  <option>UKG</option>
+                  <option>Class I</option>
+                  <option>Class II</option>
+                  <option>Class III</option>
+                  <option>Class IV</option>
+                  <option>Class V</option>
+                </>
+              )}
             </select>
           </label>
           <label className="admission-form-wide">
-            Enquiry message
-            <textarea name="message" rows={5} maxLength={2000} />
+            {contact
+              ? "Your question"
+              : "Questions or preferred start date (optional)"}
+            <textarea
+              name="message"
+              required={contact}
+              minLength={contact ? 5 : undefined}
+              rows={3}
+              maxLength={2000}
+            />
           </label>
         </div>
 
@@ -132,7 +206,11 @@ export function AdmissionEnquiryForm() {
           <input name="website" tabIndex={-1} autoComplete="off" />
         </label>
 
-        <button className="button button-gold admission-submit" type="submit" disabled={submitting}>
+        <button
+          className="button button-gold admission-submit"
+          type="submit"
+          disabled={submitting}
+        >
           <Send size={16} />
           {submitting ? "Sending enquiry…" : "Send Enquiry"}
         </button>
@@ -146,7 +224,12 @@ export function AdmissionEnquiryForm() {
         >
           <p>{status.message}</p>
           {whatsAppUrl && (
-            <a className="button admission-whatsapp" href={whatsAppUrl} target="_blank" rel="noopener noreferrer">
+            <a
+              className="button admission-whatsapp"
+              href={whatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <MessageCircle size={17} /> Send these details through WhatsApp
             </a>
           )}

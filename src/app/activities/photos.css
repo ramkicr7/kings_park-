@@ -1,0 +1,148 @@
+.photo-motion {
+  display: none;
+}
+
+@keyframes photo-float {
+  from {
+    translate: 0 var(--rise);
+    rotate: var(--lean);
+  }
+  to {
+    translate: 0 calc(-1 * var(--rise));
+    rotate: calc(-1 * var(--lean));
+  }
+}
+
+@keyframes photo-arrive {
+  from {
+    opacity: 0.4;
+    filter: saturate(0.5);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo-motion {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 34px;
+    margin-top: 8px;
+    padding: 4px 12px;
+    border: 1px solid #82163838;
+    background: #ffffff94;
+    color: var(--burgundy);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+  }
+  .beyond-academics-page {
+    --rise: 3px;
+    --lean: 0.4deg;
+  }
+  .beyond-academics-page .covered .cover {
+    --rise: 7px;
+    --lean: 1.15deg;
+    box-shadow:
+      0 0 0 3px white,
+      6px 7px #ffd169,
+      0 14px 24px #69143421;
+  }
+  .beyond-academics-page
+    :is(.cover, .activity-photo-tile > img, .celebration-image > img) {
+    animation: photo-float 3.4s ease-in-out infinite alternate;
+  }
+  .beyond-academics-page
+    :is(.activity-photo-tile, .celebration-card):nth-child(even)
+    img {
+    animation-delay: -3.4s;
+  }
+  .beyond-academics-page .activity-photo-tile:nth-child(3n) img {
+    animation-delay: -1.7s;
+    animation-duration: 4.2s;
+  }
+  .beyond-academics-page
+    :is(.cover, .activity-photo-tile, .celebration-image)
+    > img {
+    transition:
+      scale 0.45s ease-out,
+      transform 0.55s ease-out;
+  }
+  .beyond-academics-page :is(.activity-photo-tile, .celebration-image) > img {
+    scale: 1.065;
+  }
+  @supports (animation-timeline: view()) {
+    .beyond-academics-page :is(.activity-photo-tile, .celebration-image) {
+      animation: photo-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .beyond-academics-page
+      :is(
+        .cover:hover,
+        .activity-photo-tile:hover img,
+        .celebration-card:hover img
+      ) {
+      animation-play-state: paused;
+    }
+    .beyond-academics-page
+      :is(
+        .cover:hover,
+        .activity-photo-tile:hover,
+        .celebration-card:hover .celebration-image
+      )
+      > img {
+      scale: 1.14;
+      transform: translate(
+        calc(var(--sx, 0px) * 0.34),
+        calc((var(--sy, 16px) - 16px) * 0.34)
+      );
+    }
+  }
+  @media (max-width: 760px) {
+    .beyond-academics-page {
+      --rise: 2px;
+      --lean: 0.2deg;
+    }
+    .beyond-academics-page .covered .cover {
+      --rise: 4px;
+      --lean: 0.65deg;
+    }
+  }
+  .beyond-academics-page:has(
+      .activity-lightbox,
+      .photo-motion[data-paused="true"]
+    )
+    :is(.cover, .activity-photo-tile > img, .celebration-image > img) {
+    animation-play-state: paused;
+  }
+}
+
+main.beyond-academics-page:has(.photo-motion[data-paused="true"])
+  :is(.activity-photo-tile, .celebration-image, .celebration-card) {
+  animation: none;
+  transform: none;
+  rotate: none;
+}
+main.beyond-academics-page:has(.photo-motion[data-paused="true"])
+  :is(.cover, .activity-photo-tile, .celebration-card, .celebration-image)
+  > img {
+  animation: none;
+  transition: none;
+  scale: none;
+  translate: none;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  main.beyond-academics-page
+    :is(.activity-photo-tile, .celebration-card, .celebration-arrow, img) {
+    transition: none;
+    transform: none;
+  }
+}

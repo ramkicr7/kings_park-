@@ -192,7 +192,6 @@ button, input, textarea, select { font: inherit; }
 .celebration-image > img { object-fit: cover; transition: transform .4s ease; }
 .celebration-card:hover .celebration-image > img { transform: scale(1.04); }
 .celebration-empty { width: 100%; height: 100%; min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #8c7866; background: linear-gradient(135deg, #f8f0e5, #efe1cd); font-size: 12px; font-weight: 700; }
-.celebration-count { position: absolute; right: 12px; bottom: 12px; padding: 7px 10px; background: rgb(121 14 27 / 88%); color: white; font-size: 11px; font-weight: 800; }
 .celebration-card-copy { min-height: 118px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px; }
 .celebration-card-copy h3 { margin: 0; color: var(--burgundy); font-size: 19px; line-height: 1.25; }
 .celebration-card-copy p { margin: 8px 0 0; color: #6b6b6b; font-size: 12px; line-height: 1.5; }
