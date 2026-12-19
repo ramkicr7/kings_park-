@@ -1,7 +1,7 @@
 ﻿import { film as footage } from "@/lib/films";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { MapPin, Phone, ArrowDown } from "lucide-react";
+import { MapPin, Navigation, Phone } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { MobileActionBar } from "@/components/mobile-action-bar";
@@ -22,29 +22,15 @@ export default function Page() {
       <SiteHeader />
       <PageMain className={styles.about}>
         <section className={styles.intro}>
+          <div data-feature className={styles.feature}>
+            <Film featured {...footage("classmates")} />
+          </div>
           <div className={`container ${styles.split}`}>
             <div data-intro-copy className={styles.introCopy}>
-              <p className={styles.kicker}>
-                Ennore, Chennai &middot; Est. 2004
-              </p>
               <h1>
                 About <span>King&apos;s Park</span>
               </h1>
-              <p className={styles.lead}>
-                Our school in Ennore is home to 650 children from Nursery to
-                Class V. A typical day brings together reading, maths, music and
-                time to play.
-              </p>
-              <a className={styles.jump} href="#teachers">
-                Meet our teachers <ArrowDown size={16} />
-              </a>
             </div>
-            <div data-feature className={styles.feature}>
-              <Film featured {...footage("classmates")} />
-            </div>
-          </div>
-          <div className="container">
-            <SchoolFigures />
           </div>
         </section>
 
@@ -54,7 +40,7 @@ export default function Page() {
         >
           <div>
             <p className={styles.kicker}>Our beginnings</p>
-            <h2 id="founder">Our vision and mission</h2>
+            <h2 id="founder">Our Founder</h2>
             <p>
               Loganayagi founded King&apos;s Park with Sugumar in 2004 in
               Ulaganathapuram, Ennore. They set out to serve local families
@@ -67,22 +53,6 @@ export default function Page() {
               learns through movement can explore yoga, silambam or
               Bharatanatyam.
             </p>
-            <div className={styles.values}>
-              <div>
-                <h3>Our vision</h3>
-                <p>
-                  Children who are curious about the world, confident in their
-                  abilities and kind to others.
-                </p>
-              </div>
-              <div>
-                <h3>Our mission</h3>
-                <p>
-                  To give every child a firm grounding in reading, writing and
-                  maths, with time for creativity, friendship and play.
-                </p>
-              </div>
-            </div>
           </div>
           <div className={styles.seal}>
             <Image
@@ -94,6 +64,10 @@ export default function Page() {
             <strong>Loganayagi</strong>
             <span>Co-founder · 2004</span>
           </div>
+        </section>
+
+        <section className={`container ${styles.figuresSection}`}>
+          <SchoolFigures />
         </section>
 
         <section
@@ -117,6 +91,15 @@ export default function Page() {
               8th Street, Ulaganathapuram, Ennore, Chennai &ndash; 600057
             </address>
             <p>Monday to Saturday &middot; 9 am to 4 pm</p>
+            <a
+              className={styles.directions}
+              href="https://www.google.com/maps/dir/?api=1&destination=King%27s%20Park%20Nursery%20and%20Primary%20School%2C%208th%20Street%2C%20Ulaganathapuram%2C%20Ennore%2C%20Chennai%20600057&travelmode=driving"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Navigation size={17} aria-hidden="true" />
+              Get Directions ↗
+            </a>
           </div>
           <a href="tel:+918270661421">
             <Phone size={17} /> +91 82706 61421

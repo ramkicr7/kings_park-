@@ -50,7 +50,6 @@ export function SiteFooter() {
           <Link href="/about">About Us</Link>
           <Link href="/academics">Academics</Link>
           <Link href="/activities">ECA &amp; CCA</Link>
-          <Link href="/school-life">School Life</Link>
           <Link href="/gallery">Photo Gallery</Link>
         </div>
         <div>

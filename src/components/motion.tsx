@@ -1,7 +1,6 @@
 ﻿"use client";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { Pause, Play } from "lucide-react";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -203,21 +202,17 @@ export function Film({
   featured?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const [playing, set] = useState(false);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     const video = ref.current!;
     const intro = video.closest(".morning,[data-play-after-entry]");
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false;
     const update = () => {
       if (
         !visible ||
         intro?.hasAttribute("data-intro") ||
         document.hidden ||
-        document.querySelector("dialog[open]") ||
-        motion.matches ||
-        video.dataset.paused
+        document.querySelector("dialog[open]")
       )
         video.pause();
       else void video.play().catch(() => {});
@@ -240,44 +235,27 @@ export function Film({
       }),
     );
     document.addEventListener("visibilitychange", update);
-    motion.addEventListener("change", update);
     return () => {
       observer.disconnect();
       modalObserver.disconnect();
       document.removeEventListener("visibilitychange", update);
-      motion.removeEventListener("change", update);
     };
   }, []);
   return (
     <div className="film" data-cinematic={featured || undefined}>
       <video
+        autoPlay
         muted
         playsInline
         loop
         poster={poster}
         preload="none"
-        onTimeUpdate={
-          featured
-            ? ({ currentTarget: v }) => {
-                if (v.duration)
-                  v.parentElement?.style.setProperty(
-                    "--elapsed",
-                    String(v.currentTime / v.duration),
-                  );
-              }
-            : undefined
-        }
         src={src}
         ref={ref}
         onError={() => {
           setFailed(true);
-          set(false);
         }}
-        onPlaying={() => {
-          setFailed(false);
-          set(true);
-        }}
-        onPause={() => set(false)}
+        onPlaying={() => setFailed(false)}
         aria-hidden="true"
       />
       {failed && (
@@ -285,33 +263,6 @@ export function Film({
           Video unavailable
         </span>
       )}
-      <button
-        aria-label={
-          failed
-            ? "Retry video"
-            : playing
-              ? "Pause background video"
-              : "Play background video"
-        }
-        onClick={() => {
-          const video = ref.current!;
-          if (video.error) video.load();
-          if (video.paused) {
-            delete video.dataset.paused;
-            void video.play().catch(() => {});
-          } else {
-            video.dataset.paused = "yes";
-            video.pause();
-          }
-        }}
-      >
-        {featured && (
-          <svg className="progress-ring" viewBox="0 0 48 48" aria-hidden="true">
-            <circle cx="24" cy="24" r="21.5" pathLength="1" />
-          </svg>
-        )}
-        {playing ? <Pause size={18} /> : <Play size={18} />}
-      </button>
     </div>
   );
 }

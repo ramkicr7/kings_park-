@@ -1,8 +1,9 @@
 import { Exhibit } from "@/components/exhibit";
 import { InnerPage } from "@/components/inner-page";
-import Link from "next/link";
 import { Suspense } from "react";
 import { ActivityGallerySection } from "@/components/activity-gallery-section";
+import { ActivityPhotoGallery } from "@/components/activity-photo-gallery";
+import { getSchoolGalleryPhotos } from "@/lib/school-gallery-photos";
 export const metadata = {
   title: "Photo gallery",
   description:
@@ -20,18 +21,42 @@ export default function Page() {
         </p>
       }
     >
-      <div className="container flex gap-4 flex-wrap pt-10">
-        <Link className="pill" href="/school-life">
-          School life
-        </Link>
-        <Link className="pill" href="/activities">
-          ECA &amp; CCA
-        </Link>
-      </div>
       <Exhibit />
+      <Suspense
+        fallback={
+          <div
+            className="activity-gallery-loading"
+            aria-label="Loading school photo gallery"
+          />
+        }
+      >
+        <AllSchoolGalleryContent />
+      </Suspense>
       <Suspense fallback={null}>
         <ActivityGallerySection />
       </Suspense>
     </InnerPage>
+  );
+}
+
+async function AllSchoolGalleryContent() {
+  const photos = await getSchoolGalleryPhotos();
+
+  return (
+    <section
+      className="activity-gallery-section"
+      aria-labelledby="all-school-photos"
+    >
+      <div className="container">
+        <h2 className="album" id="all-school-photos">
+          All school photographs
+        </h2>
+        <p className="activity-gallery-intro">
+          Classroom learning, school events, celebrations and everyday moments
+          at King&apos;s Park.
+        </p>
+        <ActivityPhotoGallery title="King&apos;s Park" photos={photos} />
+      </div>
+    </section>
   );
 }

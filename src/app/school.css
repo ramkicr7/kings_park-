@@ -1,12 +1,12 @@
 ﻿:root {
-  --burgundy: #7c1224;
-  --red: #a6152b;
-  --gold: #ffca43;
-  --ivory: #fffaf0;
-  --charcoal: #42242a;
+  --burgundy: #790e1b;
+  --red: #a51d2d;
+  --gold: #f5c928;
+  --ivory: #fff9f0;
+  --charcoal: #292d35;
   --font-inter: "DM Sans Variable";
-  --accent: #b5142d;
-  --bright-red: #d92638;
+  --accent: #a51d2d;
+  --bright-red: #a51d2d;
   --round: "Nunito Variable", sans-serif;
 }
 html {
@@ -58,20 +58,32 @@ button {
 .desktop-nav .nav-item > a {
   font-size: 14px;
   font-weight: 650;
+  position: relative;
 }
-body:has(.morning) .nav-item:first-child > a,
-.nav-item > a:hover {
+.nav-item > a:hover,
+.nav-item > a[aria-current] {
   color: var(--accent);
 }
-body:has(.morning) .nav-item:first-child > a:after {
+.desktop-nav .nav-item > a::after {
   content: "";
   position: absolute;
   bottom: 21%;
-  left: 12%;
-  width: 76%;
+  left: 10%;
+  width: 80%;
   height: 3px;
   background: var(--gold);
   border-radius: 100%;
+  transform: scaleX(0);
+  transition: transform 240ms ease;
+}
+.desktop-nav .nav-item[data-active="true"] > a::after,
+.desktop-nav .nav-item > a:hover::after,
+.desktop-nav .nav-item > a:focus-visible::after {
+  transform: scaleX(1);
+}
+.desktop-nav .dropdown a[aria-current="page"] {
+  color: var(--burgundy);
+  background: var(--ivory);
 }
 .nav-item:focus-within .dropdown {
   visibility: visible;
@@ -100,6 +112,17 @@ body:has(.morning) .nav-item:first-child > a:after {
 .header-cta:hover {
   background: var(--burgundy);
   transform: translateY(-3px);
+}
+.mobile-nav > div > a[aria-current],
+.mobile-nav > div > button[aria-current] {
+  padding-left: 12px;
+  border-left: 3px solid var(--gold);
+  background: var(--ivory);
+  color: var(--burgundy);
+}
+.mobile-submenu a[aria-current="page"] {
+  border-left: 3px solid var(--gold);
+  color: var(--burgundy);
 }
 .morning {
   background:
@@ -159,26 +182,6 @@ main .inner-hero p:not(.section-kicker) {
   max-width: 465px;
   margin: 0 0 30px;
 }
-.watch,
-.watch span {
-  display: flex;
-  align-items: center;
-  font-weight: 750;
-  gap: 11px;
-  font-size: 15px;
-}
-.watch span {
-  border: 1.5px solid #81152b;
-  border-radius: 50%;
-  width: 43px;
-  height: 43px;
-  justify-content: center;
-  transition: 0.2s;
-}
-.watch:hover span {
-  background: var(--gold);
-  transform: scale(1.1);
-}
 .portrait {
   aspect-ratio: 1.26;
   position: relative;
@@ -198,12 +201,6 @@ main .inner-hero p:not(.section-kicker) {
   inset: 0;
   aspect-ratio: auto;
   border-radius: inherit;
-}
-.portrait .film button {
-  bottom: 9%;
-  right: 15%;
-  background: #fffdf3ef;
-  box-shadow: 0 4px 14px #45121a33;
 }
 .portrait .film video {
   object-position: center;
@@ -240,32 +237,6 @@ main .inner-hero p:not(.section-kicker) {
 }
 .sunny:has(canvas) svg {
   display: none;
-}
-.morning dialog {
-  margin: auto;
-  background: #420b17;
-  padding: 9px;
-  border-radius: 24px;
-  max-width: min(94vw, 940px);
-}
-.morning dialog::backdrop {
-  background: #420b17bb;
-}
-.morning dialog video {
-  border-radius: 16px;
-  width: 100%;
-  max-height: 80vh;
-}
-.morning dialog > button,
-.film button {
-  position: absolute;
-  right: 20px;
-  top: 20px;
-  z-index: 2;
-  padding: 12px;
-  background: white;
-  border-radius: 50%;
-  color: #791225;
 }
 .shortcuts,
 .programme-band {
@@ -340,6 +311,57 @@ main .inner-hero p:not(.section-kicker) {
   gap: 7%;
   align-items: center;
 }
+.home-admission {
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+  margin-block: clamp(28px, 4vw, 52px);
+  padding: clamp(28px, 4.5vw, 56px);
+  border-radius: 28px;
+}
+.home-admission-copy {
+  align-self: center;
+  max-width: 460px;
+  padding-inline: clamp(0px, 1vw, 12px);
+}
+.home-admission > .admission-form-panel {
+  width: 100%;
+  padding: clamp(22px, 3vw, 36px);
+  border-radius: 22px;
+}
+@media (max-width: 1000px) and (min-width: 801px) {
+  .home-admission {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .home-admission-copy {
+    align-self: start;
+    max-width: 620px;
+  }
+}
+@media (max-width: 800px) {
+  .home-admission {
+    gap: 26px;
+    margin-block: 32px;
+    padding: 28px;
+  }
+  .home-admission-copy {
+    align-self: start;
+    max-width: 620px;
+    padding-inline: 0;
+  }
+}
+@media (max-width: 600px) {
+  .home-admission {
+    gap: 22px;
+    margin-block: 24px;
+    padding: 20px;
+    border-radius: 20px;
+  }
+  .home-admission > .admission-form-panel {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+}
 .campus,
 .film {
   position: relative;
@@ -354,11 +376,6 @@ main .inner-hero p:not(.section-kicker) {
   height: 100%;
   object-fit: cover;
 }
-.film button {
-  top: auto;
-  bottom: 15px;
-  right: 15px;
-}
 .chapter h2,
 .celebrations .section-heading h2,
 .album {
@@ -371,6 +388,22 @@ main .inner-hero p:not(.section-kicker) {
   padding: 14px 14px 28px;
   border-radius: 36px;
 }
+.study-link {
+  display: block;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .study-link:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgb(41 45 53 / 12%);
+  }
+}
+#programmes .study-link:focus-visible {
+  outline: 3px solid var(--burgundy);
+  outline-offset: 4px;
+}
 .study .film {
   aspect-ratio: 1.85;
   border-radius: 25px;
@@ -382,14 +415,6 @@ main .inner-hero p:not(.section-kicker) {
 .chapter .study p:not(.tag) {
   margin: 0 15px 16px;
   font-size: 16px;
-}
-.study a {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--accent);
-  margin-inline: 15px;
-  font-weight: 750;
 }
 .section.celebrations,
 .activity-gallery-section {
@@ -619,6 +644,28 @@ main .admission-assistance-section,
 main .activity-gallery-section {
   padding-block: clamp(26px, 3.4vw, 52px);
 }
+.academics-admission-form {
+  width: 100%;
+  min-width: 0;
+}
+.academics-admission-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(400px, 9fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 52px);
+}
+.academics-admission-video {
+  min-width: 0;
+}
+.academics-admission-video .film {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  border-radius: 24px;
+  box-shadow: 0 14px 36px rgb(41 45 53 / 14%);
+}
+.academics-admission-video video {
+  object-fit: cover;
+}
 main .programme-band,
 .dress,
 .admission-enquiry-section {
@@ -681,9 +728,18 @@ main .admission-form-panel {
   box-shadow: 0 8px 28px #5312250e;
   min-width: 0;
 }
+@media (max-width: 900px) {
+  .academics-admission-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 main .admission-form-panel > p {
   font-size: 14px;
   margin: 8px 0 18px;
+}
+main .home-admission .admission-form-panel > p {
+  margin: 8px 0 20px;
+  line-height: 1.55;
 }
 main .admission-form-grid {
   gap: 16px;

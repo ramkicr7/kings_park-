@@ -45,6 +45,7 @@ const captions: Record<string, string> = {
 function caption(photo: ActivityPhoto, title: string, index: number) {
   return (
     captions[photo.name.toLowerCase().replace(/\s/g, "")] ??
+    photo.caption ??
     title + " - " + (index + 1)
   );
 }

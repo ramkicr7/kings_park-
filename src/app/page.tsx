@@ -1,4 +1,3 @@
-import { film as footage } from "@/lib/films";
 import { SchoolFigures } from "./about/school-figures";
 import Link from "next/link";
 import { SchoolStory } from "@/components/school-story";
@@ -14,7 +13,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { HomeHero } from "@/components/home-hero";
 import { MobileActionBar } from "@/components/mobile-action-bar";
 import { Programmes } from "@/components/programmes";
-import { Film, PageMain } from "@/components/motion";
+import { AdmissionEnquiryForm } from "@/components/admission-enquiry-form";
+import { PageMain } from "@/components/motion";
 
 export default function Home() {
   return (
@@ -67,8 +67,8 @@ export default function Home() {
           <Programmes />
         </div>
 
-        <section className="container chapter duo invitation">
-          <div>
+        <section className="container chapter duo invitation home-admission">
+          <div className="home-admission-copy">
             <p className="tag">Admissions</p>
             <h2>Come and say hello</h2>
             <p>
@@ -79,7 +79,7 @@ export default function Home() {
               Make an enquiry <ArrowUpRight />
             </Link>
           </div>
-          <Film {...footage("join")} />
+          <AdmissionEnquiryForm />
         </section>
         <aside className="teach" id="teaching">
           <div className="container">

@@ -1,6 +1,5 @@
 ﻿import { film as footage } from "@/lib/films";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { Film } from "./motion";
 
 export function Programmes({ academic = false }: { academic?: boolean }) {
@@ -20,26 +19,30 @@ export function Programmes({ academic = false }: { academic?: boolean }) {
             "Primary · Classes I to V",
             "Children build on early reading and number skills, learn to explain their ideas and tackle problems together.",
           ],
-        ].map(([slug, title, copy]) => (
-          <article key={slug} className="study">
-            <Film
-              {...footage(
-                slug === "nursery"
-                  ? academic
-                    ? "festival"
-                    : "nursery"
-                  : academic
-                    ? "nature"
-                    : "primary",
-              )}
-            />
-            <h3>{title}</h3>
-            <p>{copy}</p>
-            <Link href={"/academics/" + slug}>
-              Explore {slug} <ArrowRight size={17} />
+        ].map(([slug, title, copy]) => {
+          return (
+            <Link
+              key={slug}
+              className="study study-link"
+              href={"/academics/" + slug}
+              aria-label={title}
+            >
+              <Film
+                {...footage(
+                  slug === "nursery"
+                    ? academic
+                      ? "festival"
+                      : "nursery"
+                    : academic
+                      ? "art"
+                      : "primary",
+                )}
+              />
+              <h3>{title}</h3>
+              <p>{copy}</p>
             </Link>
-          </article>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { InnerPage } from "@/components/inner-page";
 import { Programmes } from "@/components/programmes";
+import { AdmissionEnquiryForm } from "@/components/admission-enquiry-form";
+import { Film } from "@/components/motion";
 export const metadata = {
   title: "Academic programmes",
   description:
@@ -37,6 +39,21 @@ export default function Page() {
                 height={420}
               />
             ))}
+          </div>
+        </div>
+      </section>
+      <section
+        className="admission-enquiry-section academics-admission"
+        aria-label="Admission enquiry"
+      >
+        <div className="container">
+          <div className="academics-admission-layout">
+            <div className="academics-admission-video">
+              <Film src="/courtyard.mp4" poster="/film-posters/school.jpg" />
+            </div>
+            <div className="academics-admission-form">
+              <AdmissionEnquiryForm />
+            </div>
           </div>
         </div>
       </section>

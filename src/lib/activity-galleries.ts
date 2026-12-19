@@ -33,6 +33,7 @@ export type ActivityCategory = (typeof activityCategories)[number];
 export type ActivityPhoto = {
   src: string;
   name: string;
+  caption?: string;
 };
 
 export type ActivityGallery = ActivityCategory & {

@@ -3,34 +3,16 @@ import { film as footage } from "@/lib/films";
 import { SchoolOpening, useSchoolOpening } from "./school-opening";
 import { Lettering } from "./lettering";
 import Link from "next/link";
-import { ArrowUpRight, Play, RotateCcw, X, MapPin } from "lucide-react";
+import { ArrowUpRight, RotateCcw, MapPin } from "lucide-react";
 import { useRef, useState } from "react";
 import { Sunshine } from "./sunshine";
 
 import { Film } from "./motion";
 
-const films = [
-  { label: "Colour", ...footage("paint") },
-  { label: "Patterns", ...footage("pencils") },
-  { label: "Art studio", ...footage("brush") },
-];
 export function HomeHero() {
   const hero = useRef<HTMLElement>(null);
   const [replay, setReplay] = useState(0);
   useSchoolOpening(hero, replay);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const film = useRef<HTMLVideoElement>(null);
-  const [failed, setFailed] = useState(false);
-  const [selection, setSelection] = useState(0);
-  function playFilm(index: number) {
-    setFailed(false);
-    setSelection(index);
-    const player = film.current;
-    if (!player) return;
-    player.poster = films[index].poster;
-    player.src = films[index].src;
-    void player.play().catch(() => {});
-  }
   return (
     <section ref={hero} className="morning" data-intro="">
       <SchoolOpening />
@@ -67,18 +49,6 @@ export function HomeHero() {
             <Link className="pill" href="/admissions">
               Explore admissions <ArrowUpRight size={19} />
             </Link>
-            <button
-              className="watch"
-              onClick={() => {
-                dialog.current?.showModal();
-                playFilm(0);
-              }}
-            >
-              <span>
-                <Play size={16} fill="currentColor" />
-              </span>{" "}
-              Watch art films
-            </button>
           </div>
         </div>
         <div className="portrait">
@@ -124,44 +94,6 @@ export function HomeHero() {
           </svg>
         </div>
       </div>
-      <dialog
-        ref={dialog}
-        data-lenis-prevent
-        onClose={() => film.current?.pause()}
-        aria-label="Learning together films"
-      >
-        <button aria-label="Close film" onClick={() => dialog.current?.close()}>
-          <X />
-        </button>
-        <video
-          ref={film}
-          onError={() => setFailed(true)}
-          muted
-          controls
-          playsInline
-          preload="none"
-          onEnded={() => {
-            if (selection < films.length - 1) playFilm(selection + 1);
-          }}
-        />
-        {failed && (
-          <p role="status" className="text-white">
-            Video unavailable. Select a film to try again.
-          </p>
-        )}
-        <div className="screenings" role="group" aria-label="Select a film">
-          {films.map(({ label }, i) => (
-            <button
-              type="button"
-              key={label}
-              aria-pressed={selection === i}
-              onClick={() => playFilm(i)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </dialog>
     </section>
   );
 }

@@ -3,6 +3,7 @@
 import { InstagramIcon, instagramUrl } from "./instagram";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   ChevronDown,
   ArrowUpRight,
@@ -34,8 +35,15 @@ const navItems = [
 ];
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [mobileMenu, setMobileMenu] = useState<string | null>(null);
+  const isActive = (href: string) =>
+    href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith(`${href}/`);
+  const currentValue = (href: string) =>
+    pathname === href ? "page" : isActive(href) ? "location" : undefined;
 
   return (
     <>
@@ -84,15 +92,23 @@ export function SiteHeader() {
           </Link>
           <nav className="desktop-nav" aria-label="Primary navigation">
             {navItems.map((item) => (
-              <div className="nav-item" key={item.label}>
-                <Link href={item.href}>
+              <div
+                className="nav-item"
+                key={item.label}
+                data-active={isActive(item.href) || undefined}
+              >
+                <Link href={item.href} aria-current={currentValue(item.href)}>
                   {item.label}
                   {item.menu && <ChevronDown size={13} />}
                 </Link>
                 {item.menu && (
                   <div className="dropdown">
                     {item.menu.map((sub) => (
-                      <Link href={sub.href} key={sub.label}>
+                      <Link
+                        href={sub.href}
+                        key={sub.label}
+                        aria-current={pathname === sub.href ? "page" : undefined}
+                      >
                         {sub.label}
                       </Link>
                     ))}
@@ -122,6 +138,7 @@ export function SiteHeader() {
                   <>
                     <button
                       type="button"
+                      aria-current={currentValue(item.href)}
                       onClick={() =>
                         setMobileMenu(
                           mobileMenu === item.label ? null : item.label,
@@ -137,6 +154,7 @@ export function SiteHeader() {
                           <Link
                             href={sub.href}
                             key={sub.label}
+                            aria-current={pathname === sub.href ? "page" : undefined}
                             onClick={() => setOpen(false)}
                           >
                             {sub.label}
@@ -146,7 +164,11 @@ export function SiteHeader() {
                     )}
                   </>
                 ) : (
-                  <Link href={item.href} onClick={() => setOpen(false)}>
+                  <Link
+                    href={item.href}
+                    aria-current={currentValue(item.href)}
+                    onClick={() => setOpen(false)}
+                  >
                     {item.label}
                   </Link>
                 )}

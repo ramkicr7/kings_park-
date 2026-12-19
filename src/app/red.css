@@ -1,6 +1,6 @@
 body {
   isolation: isolate;
-  background: #92102a;
+  background: var(--ivory);
 }
 .school-backdrop {
   position: fixed;
@@ -9,8 +9,8 @@ body {
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 80% 26%, #d52339 0%, transparent 57%),
-    linear-gradient(133deg, #73091f, #ac102e 54%, #870d28);
+    radial-gradient(ellipse at 80% 26%, #f5c92820 0%, transparent 57%),
+    linear-gradient(133deg, #fff9f0, #fffdf8 54%, #f5eee2);
 }
 .sun-orbit,
 .dot-arc {
@@ -22,18 +22,18 @@ body {
   height: 53vmax;
   right: -15vmax;
   top: 22vh;
-  border: 1px solid #ffc99442;
+  border: 1px solid #790e1b20;
   box-shadow:
-    0 0 0 3vmax #ff987313,
-    0 0 0 8vmax #ffcea209;
-  background: linear-gradient(35deg, #7d092325, #ff865324);
+    0 0 0 3vmax #790e1b08,
+    0 0 0 8vmax #790e1b05;
+  background: linear-gradient(35deg, #790e1b08, #f5c92812);
 }
 .dot-arc {
   width: 48vmax;
   aspect-ratio: 1;
   left: -23vmax;
   bottom: -28vmax;
-  background: radial-gradient(#ffe29655 1.3px, transparent 1.6px) 0 0 / 19px
+  background: radial-gradient(#790e1b20 1.3px, transparent 1.6px) 0 0 / 19px
     19px;
   mask-image: radial-gradient(black 30%, transparent 70%);
 }
@@ -45,7 +45,7 @@ body {
 
 body .topbar,
 body .shortcuts {
-  background: #720d24;
+  background: var(--burgundy);
   color: white;
 }
 body .topbar-instagram,
@@ -63,41 +63,73 @@ body .shortcuts span {
   color: #671025;
 }
 
-body main,
+body main {
+  background: transparent;
+  color: var(--charcoal);
+}
 body main .morning,
-body main .invitation,
 body main .activity-gallery-section,
 body main .activity-gallery-loading,
 body main .admission-enquiry-section,
 body main .exhibit {
-  background: transparent;
-  color: #fff7ef;
+  background: var(--ivory);
+  color: var(--charcoal);
+}
+body main .invitation {
+  background: var(--burgundy);
+  color: white;
 }
 body main .programme-band,
 body main .dress,
 body main .teach,
 body main .section.celebrations,
 body main .admission-assistance-section {
-  background: linear-gradient(110deg, #59091c88, #86082350);
+  background: linear-gradient(110deg, #790e1b, #a51d2d);
   color: white;
 }
 body main[class] .inner-hero,
 body main .inner-hero {
-  background: linear-gradient(110deg, #7109229c, #c51c3345);
-  border-bottom: 1px solid #ffffff26;
+  background: linear-gradient(110deg, #790e1b, #a51d2d);
+  border-bottom: 1px solid #790e1b26;
+  color: white;
+}
+body main[class] .inner-hero h1,
+body main .inner-hero h1,
+body main .teach h2,
+body main .celebrations .section-heading h2,
+body main .admission-assistance-heading h2 {
   color: white;
 }
 body main .greeting h1,
-body main[class] .inner-hero h1,
-body main .inner-hero h1,
 body main .chapter h2,
-body main .teach h2,
 body main .album,
-body main .celebrations .section-heading h2,
 body main .exhibit h2,
-body main .admission-enquiry-intro h2,
-body main .admission-assistance-heading h2 {
+body main .admission-enquiry-intro h2 {
+  color: var(--burgundy);
+}
+body main .programme-band .chapter h2,
+body main .dress .chapter h2,
+body main .section.celebrations .album {
   color: white;
+}
+body main .programme-band .chapter > .tag,
+body main .dress .chapter > .tag {
+  color: var(--gold);
+}
+body main .programme-band .chapter > p:not(.tag),
+body main .dress .chapter > p:not(.tag) {
+  color: #fff1ea;
+}
+body main .invitation h2 { color: white; }
+body main .invitation.home-admission .home-admission-copy > p:not(.tag) {
+  max-width: 42ch;
+  margin: 0 0 26px;
+  color: #fff1ea;
+  font-size: 16px;
+  line-height: 1.75;
+}
+body main .home-admission .home-admission-copy .tag {
+  color: var(--gold);
 }
 body main .greeting h1 span,
 body main .location,
@@ -105,8 +137,15 @@ body main .location svg,
 body main .tag,
 body main .section-kicker,
 body main .inner-hero .section-kicker {
-  color: #ffe38e;
+  color: var(--accent);
 }
+body main .teach .section-kicker,
+body main .celebrations .section-kicker,
+body main .admission-assistance-section .section-kicker,
+body main .programme-band .section-kicker,
+body main .dress .section-kicker,
+body main .inner-hero .section-kicker,
+body main .invitation .tag { color: var(--gold); }
 body main .greeting p:not(.location),
 body main .inner-hero p:not(.section-kicker),
 body main .chapter > div:not(.admission-form-panel, .study) > p:not(.tag),
@@ -116,8 +155,13 @@ body main .activity-gallery-intro,
 body main .exhibit > p:not(.tag),
 body main .admission-enquiry-intro > p:not(.section-kicker),
 body main .admission-assistance-heading > p:not(.section-kicker) {
-  color: #fff1ea;
+  color: #60434b;
 }
+body main .inner-hero p:not(.section-kicker),
+body main .teach p,
+body main .invitation p,
+body main .admission-assistance-heading > p:not(.section-kicker),
+body main .celebrations-intro { color: #fff1ea; }
 body main .pill,
 body main .photo-motion {
   background: #ffda6b;
@@ -127,12 +171,6 @@ body main .photo-motion {
 body main .pill:hover,
 body main .photo-motion:hover {
   background: #fff2c8;
-}
-body main .watch span {
-  border-color: #ffdf9c;
-}
-body main .watch:hover span {
-  color: #600c21;
 }
 body main .spark path {
   stroke: #ffdd83;
