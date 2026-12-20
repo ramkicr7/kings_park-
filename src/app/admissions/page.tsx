@@ -5,6 +5,7 @@ import { Mail, MessageCircle, Phone } from "lucide-react";
 import { AdmissionAssistanceOptions } from "@/components/admission-assistance-options";
 import { AdmissionEnquiryForm } from "@/components/admission-enquiry-form";
 import { InnerPage } from "@/components/inner-page";
+import { SchoolContactHero } from "@/components/school-contact-hero";
 
 const admissionWhatsAppUrl =
   "https://wa.me/917989086003?text=" +
@@ -21,8 +22,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <InnerPage
-      title="Admission enquiry"
-      eyebrow="Admissions"
+      hero={<SchoolContactHero page="admissions" />}
       mainClassName="admissions-page"
       mobileActionMode="admissions"
     >

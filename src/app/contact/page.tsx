@@ -1,5 +1,6 @@
 ﻿import { InnerPage } from "@/components/inner-page";
 import Link from "next/link";
+import { SchoolContactHero } from "@/components/school-contact-hero";
 import { AdmissionEnquiryForm } from "@/components/admission-enquiry-form";
 export const metadata = {
   title: "Contact our school",
@@ -8,17 +9,11 @@ export const metadata = {
 };
 export default function Page() {
   return (
-    <InnerPage
-      title="Contact our school"
-      eyebrow="Ennore, Chennai"
-      intro={
-        <p>
-          Call, email or plan a visit to King’s Park Nursery and Primary School
-          in Ulaganathapuram.
-        </p>
-      }
-    >
-      <section className="container chapter admission-enquiry-layout">
+    <InnerPage hero={<SchoolContactHero page="contact" />}>
+      <section
+        id="contact-details"
+        className="container chapter admission-enquiry-layout"
+      >
         <div>
           <h2>Visit the school office</h2>
           <p>

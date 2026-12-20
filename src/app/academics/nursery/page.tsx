@@ -31,8 +31,8 @@ export default function Page() {
             At home, try asking your child to count the steps to the door or
             find something that starts with a familiar sound.
           </p>
-          <Link className="pill" href="/admissions">
-            Ask about admission ↗
+          <Link className="pill" href="/admissions#admission-enquiry-form">
+            Admission Enquiry ↗
           </Link>
         </div>
       </section>

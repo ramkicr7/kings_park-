@@ -22,8 +22,8 @@ export default function Page() {
             practise putting their thoughts into words. Language activities,
             sport and performances give them more ways to share what they know.
           </p>
-          <Link className="pill" href="/admissions">
-            Ask about admission ↗
+          <Link className="pill" href="/admissions#admission-enquiry-form">
+            Admission Enquiry ↗
           </Link>
         </div>
       </section>
