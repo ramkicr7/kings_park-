@@ -17,7 +17,7 @@ import { getAllActivitiesPhotos } from "@/lib/all-activities-gallery";
 export default function Page() {
   return (
     <InnerPage
-      mainClassName="beyond-academics-page"
+      mainClassName={`beyond-academics-page ${styles.galleryPage}`}
       hero={
         <section
           className={`${hero.hero} ${styles.activities}`}
@@ -47,17 +47,20 @@ export default function Page() {
               what children do at King’s Park.
             </p>
             <div className={hero.actions}>
-              <a href="#clubs">
-                Clubs and classes <ArrowDown size={17} aria-hidden="true" />
-              </a>
               <a href="#celebrations-title">
                 School celebrations <ArrowDown size={17} aria-hidden="true" />
+              </a>
+              <a href="#clubs">
+                Clubs and classes <ArrowDown size={17} aria-hidden="true" />
               </a>
             </div>
           </div>
         </section>
       }
     >
+      <Suspense fallback={null}>
+        <ActivityGallerySection compact />
+      </Suspense>
       <Suspense
         fallback={
           <div
@@ -68,9 +71,6 @@ export default function Page() {
       >
         <AllActivitiesGalleryContent />
       </Suspense>
-      <Suspense fallback={null}>
-        <ActivityGallerySection compact />
-      </Suspense>
     </InnerPage>
   );
 }
@@ -79,10 +79,18 @@ async function AllActivitiesGalleryContent() {
   const photos = await getAllActivitiesPhotos();
 
   return (
-    <section id="clubs" className="activity-gallery-section">
+    <section
+      id="clubs"
+      className="activity-gallery-section"
+      aria-labelledby="clubs-title"
+    >
       <div className="container">
-        <h2 className="album">Clubs and classes</h2>
-        <PhotoMotion />
+        <div className={styles.clubsHeading}>
+          <h2 className="album" id="clubs-title">
+            Clubs and classes
+          </h2>
+          <PhotoMotion />
+        </div>
         <ActivityPhotoGallery
           title="All Activities"
           photos={photos}

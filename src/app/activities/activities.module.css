@@ -1,3 +1,78 @@
+.galleryPage {
+  --gallery-gap: clamp(16px, 1.6vw, 24px);
+}
+
+main.galleryPage :global(.section.celebrations),
+main.galleryPage :global(.activity-gallery-section) {
+  padding-block: clamp(32px, 4vw, 60px);
+}
+
+.galleryPage :global(.celebrations .album),
+.clubsHeading {
+  margin-bottom: var(--gallery-gap);
+}
+
+.clubsHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.galleryPage .clubsHeading > * {
+  margin: 0;
+}
+
+.galleryPage :global(.celebration-grid),
+.galleryPage :global(.activity-photo-grid) {
+  gap: var(--gallery-gap);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.galleryPage :global(.celebration-grid) {
+  grid-auto-rows: 1fr;
+}
+
+.galleryPage :global(.celebration-card),
+.galleryPage :global(.activity-photo-grid .activity-photo-tile) {
+  border-radius: 16px;
+}
+
+.galleryPage :global(.celebration-card) {
+  display: flex;
+  flex-direction: column;
+}
+
+.galleryPage :global(.celebration-card-copy) {
+  flex: 1;
+}
+
+.galleryPage :global(.celebration-image) {
+  aspect-ratio: 4 / 3;
+}
+
+/* Keep the final row the same size as the rest of this gallery. */
+main.galleryPage:global(.beyond-academics-page)
+  :global(.activity-photo-grid > button.activity-photo-tile) {
+  grid-column: auto;
+  aspect-ratio: 4 / 3;
+}
+
+@media (max-width: 1050px) {
+  main.galleryPage :global(.celebration-grid),
+  main.galleryPage :global(.activity-photo-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  main.galleryPage :global(.celebration-grid),
+  main.galleryPage :global(.activity-photo-grid) {
+    grid-template-columns: 1fr;
+  }
+}
+
 .activities.activities {
   --radius: 32px;
   --shade: #420b18;
