@@ -97,7 +97,6 @@
   padding: 24px 8px;
   text-align: center;
 }
-.figuresSection,
 .team {
   padding-block: var(--space);
 }
@@ -129,6 +128,101 @@
 .introCopy {
   max-width: 560px;
   text-shadow: 0 2px 18px rgb(41 45 53 / 55%);
+}
+.quote {
+  margin: 0;
+  max-width: 44ch;
+  border-left: 3px solid var(--gold);
+  padding-left: clamp(14px, 1.5vw, 22px);
+  font: italic clamp(17px, 1.65vw, 24px) / 1.5 Georgia, serif;
+  color: var(--ivory);
+  text-shadow: 0 1px 5px rgb(0 0 0 / 75%);
+  text-wrap: pretty;
+}
+.school {
+  padding-block: clamp(40px, 5vw, 76px);
+  border-bottom: 1px solid #790e1b26;
+}
+.schoolOverview {
+  display: grid;
+  grid-template-columns: 1.45fr minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+}
+.schoolPhoto {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  justify-self: end;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px #6110211c;
+}
+.schoolPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 720px) {
+  .schoolOverview {
+    grid-template-columns: 1fr;
+  }
+  .schoolPhoto {
+    justify-self: center;
+    aspect-ratio: 4 / 5;
+  }
+}
+.school .stats {
+  margin-top: var(--space);
+  background: var(--ivory);
+}
+.school .figures {
+  list-style: none;
+  padding: 0;
+}
+.school .figures li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 4px;
+  text-align: center;
+  color: var(--burgundy);
+  font-size: clamp(14px, 1.2vw, 17px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.school .figures svg {
+  width: clamp(32px, 4vw, 56px);
+  height: auto;
+}
+.school .figures li + li {
+  border-left: 1px solid var(--gold);
+}
+@media (max-width: 600px) {
+  .school .figures {
+    grid-auto-flow: row;
+    padding-inline: 20px;
+  }
+  .school .figures li + li {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-left: none;
+    border-top: 1px solid var(--gold);
+  }
+}
+.school h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  margin-top: 16px;
+  background: var(--gold);
+}
+.school p {
+  max-width: 68ch;
+  font-size: clamp(16px, 1.25vw, 18px);
 }
 .figures {
   display: grid;
@@ -214,6 +308,37 @@
 }
 .seal img {
   border-radius: 50%;
+}
+.values {
+  display: grid;
+  gap: 24px;
+  padding-block: var(--space);
+}
+@media (min-width: 601px) {
+  .values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.values section {
+  display: flex;
+  flex-direction: column;
+  border-left: 2px solid var(--gold);
+  padding-left: 18px;
+}
+.about .values h2 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+.values p {
+  max-width: 68ch;
+  flex-grow: 1;
+}
+.values img {
+  width: 100%;
+  height: auto;
+  margin-top: 18px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px #61102114;
 }
 .team {
   scroll-margin-top: 120px;
@@ -338,12 +463,57 @@
 }
 .visit {
   padding-block: var(--space);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
   background: var(--ivory);
+}
+.visitInfo {
+  display: grid;
+  grid-template-columns: minmax(425px, 2fr) minmax(180px, 1fr);
+  column-gap: 24px;
+  align-items: center;
+}
+.visitInfo > :is(p, h2) {
+  grid-column: 1 / -1;
+}
+.visitActions {
+  display: contents;
+}
+.visitActions .directions {
+  grid-column: 1;
+  justify-self: start;
+  margin-top: 16px;
+}
+.visitActions a[href^="tel:"] {
+  grid-area: 3 / 2;
+  justify-self: center;
+}
+.visitActions a {
+  justify-content: center;
+  white-space: nowrap;
+}
+@media (601px <= width <= 760px) {
+  .visitInfo {
+    grid-template-columns: 1fr auto;
+    column-gap: 8px;
+  }
+  .visitActions a[href^="tel:"] {
+    padding-inline: 8px;
+    font-size: 13px;
+    gap: 6px;
+  }
+}
+@media (max-width: 600px) {
+  .visitInfo {
+    display: block;
+  }
+  .visitActions {
+    display: grid;
+    gap: 24px;
+  }
+  .visitActions a.directions,
+  .visitActions a[href^="tel:"] {
+    grid-area: auto;
+    justify-self: stretch;
+  }
 }
 .visit address {
   font-style: normal;
@@ -351,7 +521,7 @@
 .visit svg {
   flex-shrink: 0;
 }
-.visit p:last-of-type {
+.visit address + p {
   font-size: 14px;
   margin-left: 28px;
 }
@@ -441,15 +611,14 @@
   color: white;
 }
 .about .visit .directions {
-  margin-top: 16px;
   background: var(--gold);
   color: var(--burgundy);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .directions {
+  .visitActions a {
     transition: transform 180ms ease;
   }
-  .directions:hover {
+  .visitActions a:hover {
     transform: translateY(-2px);
   }
 }

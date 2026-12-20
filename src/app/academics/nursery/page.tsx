@@ -1,4 +1,5 @@
-﻿import { film as footage } from "@/lib/films";
+import { AcademicHero } from "../academic-hero";
+import { film as footage } from "@/lib/films";
 import { InnerPage } from "@/components/inner-page";
 import Link from "next/link";
 import { Film } from "@/components/motion";
@@ -10,16 +11,9 @@ export const metadata = {
 export default function Page() {
   return (
     <InnerPage
-      title="Nursery education"
-      eyebrow="First steps"
-      intro={
-        <p>
-          Stories, songs and play help young children settle into school and
-          make their first friends.
-        </p>
-      }
+      hero={<AcademicHero stage="nursery" description={metadata.description} />}
     >
-      <section className="container chapter duo">
+      <section id="learning" className="container chapter duo">
         <Film {...footage("play")} />
         <div>
           <h2>Learning through play</h2>

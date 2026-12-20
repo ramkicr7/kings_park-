@@ -1,0 +1,37 @@
+.activities.activities {
+  --radius: 32px;
+  --shade: #420b18;
+  align-items: center;
+  padding-block: 72px;
+}
+
+.activities h1 em {
+  font-family: Georgia, serif;
+  color: var(--gold);
+}
+
+.activities h1::after {
+  content: "";
+  display: block;
+  margin-top: 24px;
+  width: 92px;
+  height: 6px;
+  transform: skewX(-32deg);
+  background: linear-gradient(
+    90deg,
+    var(--gold) 68%,
+    transparent 68% 74%,
+    var(--ivory) 74% 84%,
+    transparent 84% 90%,
+    var(--red) 90%
+  );
+}
+
+@media (max-width: 850px) {
+  .activities.activities video {
+    object-position: 58% center;
+  }
+  .activities.activities::before {
+    background: linear-gradient(90deg, #380814de, #38081480 75%, #38081433);
+  }
+}

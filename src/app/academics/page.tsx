@@ -1,3 +1,4 @@
+import { AcademicHero } from "./academic-hero";
 import Image from "next/image";
 import { InnerPage } from "@/components/inner-page";
 import { Programmes } from "@/components/programmes";
@@ -10,16 +11,7 @@ export const metadata = {
 };
 export default function Page() {
   return (
-    <InnerPage
-      title="Academic programmes"
-      eyebrow="Nursery to Class V"
-      intro={
-        <p>
-          Explore play-based nursery learning and primary education at King’s
-          Park in Ennore, Chennai.
-        </p>
-      }
-    >
+    <InnerPage hero={<AcademicHero />}>
       <Programmes academic />
       <section className="dress">
         <div className="container chapter">

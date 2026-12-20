@@ -75,9 +75,6 @@ export default function Home() {
               Wondering which class is right for your child? Speak with the
               school office about admission, documents and a time to visit.
             </p>
-            <Link className="pill" href="/admissions">
-              Make an enquiry <ArrowUpRight />
-            </Link>
           </div>
           <AdmissionEnquiryForm />
         </section>

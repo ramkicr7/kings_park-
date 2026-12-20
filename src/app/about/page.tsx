@@ -30,8 +30,45 @@ export default function Page() {
               <h1>
                 About <span>King&apos;s Park</span>
               </h1>
+              <blockquote className={styles.quote}>
+                “Education is not just about learning lessons; it is about
+                discovering potential, building character and shaping a brighter
+                future.”
+              </blockquote>
             </div>
           </div>
+        </section>
+
+        <section
+          className={`container ${styles.school}`}
+          aria-labelledby="school-title"
+        >
+          <div className={styles.schoolOverview}>
+            <div>
+              <h2 id="school-title">About Our School</h2>
+              <p>
+                King&apos;s Park Nursery and Primary School, established in
+                2004, is dedicated to providing children with a strong
+                foundation for lifelong learning. We believe every child has
+                unique abilities, curiosity and potential that deserve to be
+                nurtured.
+              </p>
+              <p>
+                Our school provides a welcoming and supportive environment where
+                young learners develop academic knowledge, creativity, and
+                confidence.
+              </p>
+            </div>
+            <div className={styles.schoolPhoto}>
+              <Image
+                src="/images/school%202.jpeg"
+                alt="King’s Park pupils colouring worksheets at their classroom desks"
+                fill
+                sizes="(max-width: 720px) 92vw, (max-width: 1120px) 40vw, 420px"
+              />
+            </div>
+          </div>
+          <SchoolFigures about />
         </section>
 
         <section
@@ -66,9 +103,36 @@ export default function Page() {
           </div>
         </section>
 
-        <section className={`container ${styles.figuresSection}`}>
-          <SchoolFigures />
-        </section>
+        <div className={`container ${styles.values}`}>
+          <section aria-labelledby="vision-title">
+            <h2 id="vision-title">Our Vision</h2>
+            <p>
+              Children who are curious about the world, confident in their
+              abilities and kind to others.
+            </p>
+            <Image
+              src="/images/our-vision.png"
+              alt="Two pupils examining a seedling with a magnifying glass"
+              width={1536}
+              height={1024}
+              sizes="(max-width: 600px) 94vw, (max-width: 1240px) 46vw, 558px"
+            />
+          </section>
+          <section aria-labelledby="mission-title">
+            <h2 id="mission-title">Our Mission</h2>
+            <p>
+              To give every child a firm grounding in reading, writing and
+              maths, with time for creativity, friendship and play.
+            </p>
+            <Image
+              src="/images/our-mission.png"
+              alt="A teacher helping two pupils build a pattern with coloured blocks"
+              width={1536}
+              height={1024}
+              sizes="(max-width: 600px) 94vw, (max-width: 1240px) 46vw, 558px"
+            />
+          </section>
+        </div>
 
         <section
           className={styles.team}
@@ -83,27 +147,31 @@ export default function Page() {
         </section>
 
         <section className={`container ${styles.visit}`}>
-          <div>
+          <div className={styles.visitInfo}>
             <p className={styles.kicker}>Find us</p>
             <h2>Visit our school in Ennore</h2>
-            <address>
-              <MapPin size={18} />
-              8th Street, Ulaganathapuram, Ennore, Chennai &ndash; 600057
-            </address>
-            <p>Monday to Saturday &middot; 9 am to 4 pm</p>
-            <a
-              className={styles.directions}
-              href="https://www.google.com/maps/dir/?api=1&destination=King%27s%20Park%20Nursery%20and%20Primary%20School%2C%208th%20Street%2C%20Ulaganathapuram%2C%20Ennore%2C%20Chennai%20600057&travelmode=driving"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Navigation size={17} aria-hidden="true" />
-              Get Directions ↗
-            </a>
+            <div>
+              <address>
+                <MapPin size={18} />
+                8th Street, Ulaganathapuram, Ennore, Chennai &ndash; 600057
+              </address>
+              <p>Monday to Saturday &middot; 9 am to 4 pm</p>
+            </div>
+            <div className={styles.visitActions}>
+              <a
+                className={styles.directions}
+                href="https://www.google.com/maps/dir/?api=1&destination=King%27s%20Park%20Nursery%20and%20Primary%20School%2C%208th%20Street%2C%20Ulaganathapuram%2C%20Ennore%2C%20Chennai%20600057&travelmode=driving"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Navigation size={17} aria-hidden="true" />
+                Get Directions ↗
+              </a>
+              <a href="tel:+918270661421">
+                <Phone size={17} aria-hidden="true" /> +91 82706 61421
+              </a>
+            </div>
           </div>
-          <a href="tel:+918270661421">
-            <Phone size={17} /> +91 82706 61421
-          </a>
         </section>
       </PageMain>
       <SiteFooter />

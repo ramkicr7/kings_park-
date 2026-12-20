@@ -1,9 +1,16 @@
 ﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
+import { GraduationCap, HeartHandshake, Trophy } from "lucide-react";
 import styles from "./about.module.css";
 
-export function SchoolFigures() {
+const achievements = [
+  { label: "Successful Achievers", icon: GraduationCap },
+  { label: "Satisfied Parents", icon: HeartHandshake },
+  { label: "Sports Achievers", icon: Trophy },
+];
+
+export function SchoolFigures({ about = false }: { about?: boolean }) {
   const figures = [
     { label: "Years of experience", value: 20, suffix: "+" },
     { label: "Happy students", value: 650, suffix: "" },
@@ -41,7 +48,22 @@ export function SchoolFigures() {
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [about]);
+
+  if (about) {
+    return (
+      <div className={styles.stats}>
+        <ul className={styles.figures}>
+          {achievements.map(({ label, icon: Icon }) => (
+            <li key={label}>
+              <Icon aria-hidden="true" strokeWidth={1.7} />
+              {label}
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.stats}>
