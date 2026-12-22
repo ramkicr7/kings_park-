@@ -41,12 +41,12 @@ async function ActivityPageContent({
   return (
     <InnerPage
       title={gallery.title}
+      intro={<p>{gallery.description}</p>}
       cover={gallery.photos[0]?.src}
       eyebrow="School Activities & Celebrations"
     >
       <section className="activity-gallery-section">
         <div className="container">
-          <p className="activity-gallery-intro">{gallery.description}</p>
           <ActivityPhotoGallery title={gallery.title} photos={gallery.photos} />
         </div>
       </section>

@@ -1,7 +1,6 @@
 import { ActivityGallerySection } from "@/components/activity-gallery-section";
-import { PhotoMotion } from "./photo-motion";
 import { ArrowDown, Trophy } from "lucide-react";
-import hero from "../academics/hero.module.css";
+import { PageHero, HeroVideo } from "@/components/hero";
 import styles from "./activities.module.css";
 import "./photos.css";
 export const metadata = {
@@ -19,43 +18,34 @@ export default function Page() {
     <InnerPage
       mainClassName={`beyond-academics-page ${styles.galleryPage}`}
       hero={
-        <section
-          className={`${hero.hero} ${styles.activities}`}
-          aria-labelledby="activities-title"
-        >
-          <video
-            className="eca-cca-hero-video"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            aria-hidden="true"
-          >
-            <source src="/vedios/eca%20and%20cca.mp4" type="video/mp4" />
-          </video>
-          <div className={hero.copy}>
-            <p className={hero.label}>
-              <Trophy size={20} aria-hidden="true" />
+        <PageHero
+          id="activities-title"
+          label={
+            <>
+              <Trophy size={18} aria-hidden="true" />
               Beyond the classroom
-            </p>
-            <h1 id="activities-title">
-              ECA <em>&amp;</em> CCA
-            </h1>
-            <p className={hero.description}>
+            </>
+          }
+          title="ECA &"
+          accent="CCA"
+          media={<HeroVideo src="/vedios/eca%20and%20cca.mp4" poster="sport" />}
+          intro={
+            <p>
               From yoga on the lawn to silambam and stage performances, explore
               what children do at King’s Park.
             </p>
-            <div className={hero.actions}>
-              <a href="#celebrations-title">
-                School celebrations <ArrowDown size={17} aria-hidden="true" />
+          }
+          actions={
+            <>
+              <a className="pill" href="#celebrations-title">
+                Celebrations <ArrowDown size={17} aria-hidden="true" />
               </a>
               <a href="#clubs">
-                Clubs and classes <ArrowDown size={17} aria-hidden="true" />
+                Clubs <ArrowDown size={17} aria-hidden="true" />
               </a>
-            </div>
-          </div>
-        </section>
+            </>
+          }
+        />
       }
     >
       <Suspense fallback={null}>
@@ -89,7 +79,6 @@ async function AllActivitiesGalleryContent() {
           <h2 className="album" id="clubs-title">
             Clubs and classes
           </h2>
-          <PhotoMotion />
         </div>
         <ActivityPhotoGallery
           title="All Activities"

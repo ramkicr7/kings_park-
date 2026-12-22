@@ -12,6 +12,7 @@ export const metadata = {
 export default function Page() {
   return (
     <InnerPage
+      cover="/film-posters/art.jpg"
       title="Photo gallery"
       eyebrow="Inside King’s Park"
       intro={

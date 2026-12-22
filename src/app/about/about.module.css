@@ -4,19 +4,13 @@
   font-size: 16px;
   line-height: 1.75;
 }
-.about :is(h1, h2, h3) {
+.about :is(h2, h3) {
   font-family: var(--round);
   font-weight: 900;
   letter-spacing: -0.03em;
   line-height: 1.09;
   color: var(--burgundy);
   margin: 0 0 16px;
-}
-.about h1 {
-  font-size: clamp(42px, 4.6vw, 68px);
-}
-.about h1 span {
-  display: block;
 }
 .about h2 {
   font-size: clamp(35px, 3.5vw, 50px);
@@ -48,47 +42,6 @@
   height: 2px;
   background: var(--gold);
 }
-.intro {
-  color: white;
-  position: relative;
-  isolation: isolate;
-  background: var(--burgundy);
-  overflow: clip;
-  padding-block: 0;
-}
-.feature {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-.feature video {
-  object-fit: cover;
-  object-position: center;
-}
-.feature :global(.film) {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-  border-radius: 0;
-  box-shadow: none;
-}
-.feature :global(.film)::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    rgb(41 45 53 / 76%) 0%,
-    rgb(41 45 53 / 58%) 40%,
-    rgb(41 45 53 / 30%) 100%
-  );
-}
-.about h1 span {
-  color: var(--gold);
-}
 .stats {
   background: white;
   border: 1px solid #f3dfd8;
@@ -111,33 +64,11 @@
   font-weight: 650;
 }
 
-.split,
 .story {
   display: grid;
   align-items: center;
   grid-template-columns: 1.25fr 1fr;
   gap: clamp(32px, 6vw, 90px);
-}
-.intro .split {
-  position: relative;
-  z-index: 1;
-  grid-template-columns: 1fr;
-  min-height: clamp(450px, 38vw, 640px);
-  padding-block: 48px;
-}
-.introCopy {
-  max-width: 560px;
-  text-shadow: 0 2px 18px rgb(41 45 53 / 55%);
-}
-.quote {
-  margin: 0;
-  max-width: 44ch;
-  border-left: 3px solid var(--gold);
-  padding-left: clamp(14px, 1.5vw, 22px);
-  font: italic clamp(17px, 1.65vw, 24px) / 1.5 Georgia, serif;
-  color: var(--ivory);
-  text-shadow: 0 1px 5px rgb(0 0 0 / 75%);
-  text-wrap: pretty;
 }
 .school {
   padding-block: clamp(40px, 5vw, 76px);
@@ -545,16 +476,8 @@
   .about {
     font-size: 15px;
   }
-  .split,
   .story {
     grid-template-columns: 1fr;
-  }
-  .intro .split {
-    min-height: clamp(390px, 72svh, 560px);
-    padding-block: 40px;
-  }
-  .introCopy {
-    max-width: 100%;
   }
   .seal {
     padding: 24px;
@@ -594,12 +517,6 @@
   text-transform: none;
 }
 
-.about .intro h1 {
-  color: white;
-}
-.about .intro .kicker {
-  color: var(--gold);
-}
 .about :is(.story, .visit) .kicker {
   color: var(--burgundy);
 }

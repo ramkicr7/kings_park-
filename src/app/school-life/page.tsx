@@ -13,6 +13,7 @@ export default function Page() {
     <InnerPage
       title="School Life Gallery"
       eyebrow="Learning Beyond Classrooms"
+      intro={<p>{metadata.description}</p>}
       cover="/images/school life/sl 7.jpeg"
     >
       <Suspense

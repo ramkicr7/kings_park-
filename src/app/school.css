@@ -953,3 +953,44 @@ main.beyond-academics-page .section.celebrations {
     font-size: clamp(30px, 7vw, 42px);
   }
 }
+
+/* Give short introductions the same space as the homepage copy. */
+.sunrise .greeting {
+  min-width: 0;
+  min-height: calc(232px + clamp(97px, 14.039vw, 194px));
+  align-content: center;
+  container-type: inline-size;
+}
+body .greeting h1.compact-title {
+  font-size: clamp(28px, 10cqi, 64px);
+  line-height: 1.08;
+}
+/* The admissions headline occupies three lines. */
+.greeting #page-title.compact-title {
+  font-size: clamp(26px, 9cqi, 58px);
+}
+.greeting h1.compact-title :is(b, span) {
+  white-space: normal;
+  text-wrap: balance;
+}
+.greeting .flex > a:not(.pill) {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 800;
+  color: var(--burgundy);
+  font-size: 14px;
+}
+@media (max-width: 800px) {
+  .sunrise .greeting {
+    min-height: calc(208px + clamp(89px, 27.674vw, 154px));
+  }
+}
+@media (max-width: 380px) {
+  .sunrise .greeting {
+    min-height: calc(230px + max(89px, 27.674vw));
+  }
+  .greeting .flex {
+    gap: 8px;
+  }
+}

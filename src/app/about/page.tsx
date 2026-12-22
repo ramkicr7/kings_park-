@@ -1,4 +1,5 @@
-﻿import { film as footage } from "@/lib/films";
+import { PageHero } from "@/components/hero";
+import { film as footage } from "@/lib/films";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { MapPin, Navigation, Phone } from "lucide-react";
@@ -21,23 +22,24 @@ export default function Page() {
     <>
       <SiteHeader />
       <PageMain className={styles.about}>
-        <section className={styles.intro}>
-          <div data-feature className={styles.feature}>
-            <Film featured {...footage("classmates")} />
-          </div>
-          <div className={`container ${styles.split}`}>
-            <div data-intro-copy className={styles.introCopy}>
-              <h1>
-                About <span>King&apos;s Park</span>
-              </h1>
-              <blockquote className={styles.quote}>
-                “Education is not just about learning lessons; it is about
-                discovering potential, building character and shaping a brighter
-                future.”
-              </blockquote>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          label={
+            <>
+              <MapPin size={17} />
+              Ennore, Chennai
+            </>
+          }
+          title="About"
+          accent="King's Park"
+          media={<Film featured {...footage("classmates")} />}
+          intro={
+            <p>
+              “Education is not just about learning lessons; it is about
+              discovering potential, building character and shaping a brighter
+              future.”
+            </p>
+          }
+        />
 
         <section
           className={`container ${styles.school}`}

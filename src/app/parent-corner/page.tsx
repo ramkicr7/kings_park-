@@ -9,6 +9,7 @@ export const metadata = {
 export default function Page() {
   return (
     <InnerPage
+      cover="/film-posters/join.jpg"
       title="Parent corner"
       eyebrow="Family guide"
       intro={

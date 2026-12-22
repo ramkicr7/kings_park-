@@ -1,7 +1,5 @@
 import { ArrowDown, GraduationCap } from "lucide-react";
-import contact from "@/app/contact/contact-hero.module.css";
-import styles from "@/app/academics/hero.module.css";
-
+import { PageHero, HeroVideo } from "./hero";
 export function SchoolContactHero({
   page,
 }: {
@@ -9,58 +7,48 @@ export function SchoolContactHero({
 }) {
   if (page === "contact") {
     return (
-      <section className={`inner-hero ${contact.hero}`}>
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          aria-hidden="true"
-        >
-          <source src="/vedios/contact-8500476.mp4" type="video/mp4" />
-        </video>
-        <div className="container">
-          <div>
-            <p className="section-kicker">Ennore, Chennai</p>
-            <h1>Contact our school</h1>
-            <p>
-              Call, email or plan a visit to King’s Park Nursery and Primary
-              School in Ulaganathapuram.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        label="Ennore, Chennai"
+        title="Contact"
+        accent="our school"
+        media={<HeroVideo src="/vedios/contact-8500476.mp4" poster="school" />}
+        intro={
+          <p>
+            Call, email or plan a visit to King’s Park Nursery and Primary
+            School in Ulaganathapuram.
+          </p>
+        }
+      />
     );
   }
 
   return (
-    <section
-      className={`${styles.hero} ${styles.academics}`}
-      aria-labelledby="page-title"
-    >
-      <video autoPlay muted loop playsInline preload="auto" aria-hidden="true">
-        <source src="/vedios/admissions-8926914.mp4" type="video/mp4" />
-      </video>
-      <div className={styles.copy}>
-        <p className={styles.label}>
-          <GraduationCap size={21} aria-hidden="true" />
+    <PageHero
+      id="page-title"
+      compact
+      label={
+        <>
+          <GraduationCap size={18} />
           Admissions
-        </p>
-        <h1 id="page-title" className={styles.academicTitle}>
-          Begin Your Child’s <span>Learning Journey With Us</span>
-        </h1>
-        <p className={styles.description}>
+        </>
+      }
+      title="Begin Your Child’s"
+      accent="Learning Journey With Us"
+      media={
+        <HeroVideo src="/vedios/admissions-8926914.mp4" poster="admissions" />
+      }
+      intro={
+        <p>
           From Nursery to Class V, find the right class for your child. Share a
           few details and our school team will guide you through the next steps.
         </p>
-        <div className={styles.actions}>
-          <a href="#admission-enquiry-form">
-            Apply for Admission
-            <ArrowDown size={17} aria-hidden="true" />
-          </a>
-        </div>
-      </div>
-    </section>
+      }
+      actions={
+        <a className="pill" href="#admission-enquiry-form">
+          Apply for Admission
+          <ArrowDown size={17} aria-hidden="true" />
+        </a>
+      }
+    />
   );
 }

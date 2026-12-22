@@ -6,7 +6,7 @@ import {
   Sun,
   TrendingUp,
 } from "lucide-react";
-import styles from "./hero.module.css";
+import { PageHero, HeroVideo } from "@/components/hero";
 
 const stages = {
   nursery: {
@@ -45,44 +45,38 @@ export function AcademicHero({
   const { file, label, title, accent, icon: Icon, cta } = stages[stage];
 
   return (
-    <section
-      className={[styles.hero, styles[stage]].join(" ")}
-      aria-labelledby="academic-title"
-    >
-      <video
-        key={file}
-        autoPlay
-        preload="auto"
-        muted
-        loop
-        playsInline
-        aria-hidden="true"
-      >
-        <source src={file} type="video/mp4" />
-      </video>
-
-      <div className={styles.copy}>
-        <p className={styles.label}>
-          <Icon size={21} aria-hidden="true" />
+    <PageHero
+      id="academic-title"
+      compact={stage === "academics"}
+      label={
+        <>
+          <Icon size={18} aria-hidden="true" />
           {label}
-        </p>
-        <h1
-          id="academic-title"
-          className={stage === "academics" ? styles.academicTitle : undefined}
-        >
-          {title} <span>{accent}</span>
-        </h1>
-        <p className={styles.description}>{description}</p>
-        <div className={styles.actions}>
-          <a href={stage === "academics" ? "#programmes" : "#learning"}>
+        </>
+      }
+      title={title}
+      accent={accent}
+      intro={<p>{description}</p>}
+      media={
+        <HeroVideo
+          src={file}
+          poster={stage === "academics" ? "study" : stage}
+        />
+      }
+      actions={
+        <>
+          <a
+            className="pill"
+            href={stage === "academics" ? "#programmes" : "#learning"}
+          >
             {cta}
             <ArrowDown size={17} aria-hidden="true" />
           </a>
           <Link href="/admissions">
             Admissions <ArrowUpRight size={17} aria-hidden="true" />
           </Link>
-        </div>
-      </div>
-    </section>
+        </>
+      }
+    />
   );
 }

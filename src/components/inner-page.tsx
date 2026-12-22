@@ -1,3 +1,4 @@
+import { PageHero } from "./hero";
 import { PageMain } from "./motion";
 import Image from "next/image";
 
@@ -41,25 +42,24 @@ export function InnerPage({
 
       <PageMain className={mainClassName}>
         {hero ?? (
-          <section className="inner-hero">
-            <div className={cover ? "container covered" : "container"}>
-              <div>
-                <p className="section-kicker">{eyebrow}</p>
-                <h1>{title}</h1>
-                {intro}
+          <PageHero
+            label={eyebrow}
+            title={title?.split(" ").slice(0, -1).join(" ")}
+            accent={title?.split(" ").at(-1)}
+            compact={Boolean(title && title.length > 19)}
+            intro={intro}
+            media={
+              <div className="film">
+                <Image
+                  src={cover ?? "/film-posters/festival.jpg"}
+                  alt=""
+                  fill
+                  className="object-cover"
+                  sizes="(max-width:800px) 90vw, 48vw"
+                />
               </div>
-              {cover && (
-                <div className="cover">
-                  <Image
-                    src={cover}
-                    alt=""
-                    fill
-                    sizes="(max-width:760px) 90vw, 420px"
-                  />
-                </div>
-              )}
-            </div>
-          </section>
+            }
+          />
         )}
 
         {children}
