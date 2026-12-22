@@ -5,7 +5,7 @@ import { GraduationCap, HeartHandshake, Trophy } from "lucide-react";
 import styles from "./about.module.css";
 
 const achievements = [
-  { label: "Successful Achievers", icon: GraduationCap },
+  { label: "20+ Years of Excellence", icon: GraduationCap },
   { label: "Satisfied Parents", icon: HeartHandshake },
   { label: "Sports Achievers", icon: Trophy },
 ];

@@ -47,6 +47,20 @@ const assistanceRequestSchema = z.object({
 });
 
 const enquirySchema = z.discriminatedUnion("requestType", [
+  admissionEnquirySchema.omit({ message: true }).extend({
+    requestType: z.literal("application"),
+    grade: z.enum(["Nursery", "Primary"]),
+    birthDate: z.iso
+      .date()
+      .refine((date) => date <= new Date().toISOString().slice(0, 10)),
+    gender: z.enum(["Female", "Male", "Other", "Prefer not to say"]),
+    mobile: z
+      .string()
+      .trim()
+      .regex(/^(?:\+91 ?)?[6-9]\d{9}$/),
+    previousSchool: z.string().trim().max(150).default(""),
+    address: z.string().trim().min(5).max(500),
+  }),
   admissionEnquirySchema.extend({
     requestType: z.literal("contact"),
     parentName: z.literal("").default(""),
@@ -97,14 +111,18 @@ export async function POST(request: Request) {
   }
 
   const apiKey = process.env.RESEND_API_KEY;
+  const application = parsed.data.requestType === "application";
+  const applicationError =
+    "Your application could not be sent. Please try again later or contact the school office.";
   const from = process.env.RESEND_FROM_EMAIL;
   const to = process.env.ADMISSIONS_TO_EMAIL || "academykingspark@gmail.com";
 
   if (!apiKey || !from) {
     return Response.json(
       {
-        message:
-          "Email delivery is not configured yet. Please send your enquiry through WhatsApp.",
+        message: application
+          ? applicationError
+          : "Email delivery is not configured yet. Please send your enquiry through WhatsApp.",
       },
       { status: 503 },
     );
@@ -112,14 +130,19 @@ export async function POST(request: Request) {
 
   const enquiry = parsed.data;
   const contact = enquiry.requestType === "contact";
-  const isMessage = contact || enquiry.requestType === "admission";
-  const requestTitle = contact
-    ? "School enquiry"
-    : isMessage
-      ? "Admission enquiry"
-      : enquiry.requestType === "school-tour"
-        ? "School tour request"
-        : "Meet our team request";
+  const isMessage =
+    contact ||
+    enquiry.requestType === "admission" ||
+    enquiry.requestType === "application";
+  const requestTitle = application
+    ? "Admission application"
+    : contact
+      ? "School enquiry"
+      : isMessage
+        ? "Admission enquiry"
+        : enquiry.requestType === "school-tour"
+          ? "School tour request"
+          : "Meet our team request";
   const fields: Array<[string, string]> = isMessage
     ? [
         [contact ? "Name" : "Applicant name", enquiry.applicantName],
@@ -133,14 +156,26 @@ export async function POST(request: Request) {
             ]),
         ["Email", enquiry.email],
         ["Mobile number", enquiry.mobile || "Not provided"],
-        [contact ? "Topic" : "Class/grade", enquiry.grade],
-        ["Enquiry message", enquiry.message || "Not provided"],
+        [
+          application ? "Applying for" : contact ? "Topic" : "Class/grade",
+          enquiry.grade,
+        ],
       ]
     : [
         ["Name", enquiry.name],
         ["Contact number", enquiry.contactNumber],
         ["Preferred date", enquiry.preferredDate],
       ];
+  if (enquiry.requestType === "application") {
+    fields.push(
+      ["Date of birth", enquiry.birthDate],
+      ["Gender", enquiry.gender],
+      ["Previous school", enquiry.previousSchool || "Not provided"],
+      ["Address", enquiry.address],
+    );
+  } else if (isMessage) {
+    fields.push(["Enquiry message", enquiry.message || "Not provided"]);
+  }
   const text = fields
     .map(([label, value]) => `${label}:\n${value}`)
     .join("\n\n");
@@ -171,8 +206,9 @@ export async function POST(request: Request) {
     if (!response.ok) {
       return Response.json(
         {
-          message:
-            "The email service could not accept your enquiry. Please try WhatsApp.",
+          message: application
+            ? applicationError
+            : "The email service could not accept your enquiry. Please try WhatsApp.",
         },
         { status: 502 },
       );
@@ -184,8 +220,9 @@ export async function POST(request: Request) {
   } catch {
     return Response.json(
       {
-        message:
-          "The email service is temporarily unavailable. Please try WhatsApp.",
+        message: application
+          ? applicationError
+          : "The email service is temporarily unavailable. Please try WhatsApp.",
       },
       { status: 502 },
     );

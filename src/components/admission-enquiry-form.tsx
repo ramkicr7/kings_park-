@@ -36,10 +36,14 @@ function createWhatsAppUrl(details: EnquiryDetails, contact: boolean) {
 
 export function AdmissionEnquiryForm({
   contact = false,
+  programme,
 }: {
   contact?: boolean;
+  programme?: "Nursery" | "Primary";
 }) {
   const [submitting, setSubmitting] = useState(false);
+  const [applicationForm, setApplicationForm] =
+    useState<HTMLFormElement | null>(null);
   const [status, setStatus] = useState<{
     type: "success" | "error";
     message: string;
@@ -70,8 +74,18 @@ export function AdmissionEnquiryForm({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          requestType: contact ? "contact" : "admission",
+          requestType: programme
+            ? "application"
+            : contact
+              ? "contact"
+              : "admission",
           ...details,
+          ...(programme && {
+            birthDate: formData.get("birthDate"),
+            gender: formData.get("gender"),
+            previousSchool: formData.get("previousSchool"),
+            address: formData.get("address"),
+          }),
           website: formData.get("website"),
         }),
       });
@@ -90,13 +104,15 @@ export function AdmissionEnquiryForm({
       });
       form.reset();
     } catch (error) {
-      setWhatsAppUrl(createWhatsAppUrl(details, contact));
+      if (!programme) setWhatsAppUrl(createWhatsAppUrl(details, contact));
       setStatus({
         type: "error",
         message:
-          error instanceof Error
-            ? error.message
-            : "We couldn’t send your enquiry. Please try WhatsApp.",
+          programme && error instanceof TypeError
+            ? "Unable to connect. Check your connection and try again."
+            : error instanceof Error
+              ? error.message
+              : "We couldn’t send your enquiry. Please try WhatsApp.",
       });
     } finally {
       setSubmitting(false);
@@ -105,9 +121,17 @@ export function AdmissionEnquiryForm({
 
   return (
     <div className="admission-form-panel">
-      <h2>{contact ? "Send an enquiry" : "Child and parent details"}</h2>
+      <h2>
+        {programme
+          ? "Admission Form"
+          : contact
+            ? "Send an enquiry"
+            : "Child and parent details"}
+      </h2>
       <p>All fields are required unless marked optional.</p>
       <form
+        ref={programme ? setApplicationForm : undefined}
+        method={programme ? "post" : undefined}
         onChange={() => {
           setStatus(null);
           setWhatsAppUrl(null);
@@ -117,7 +141,11 @@ export function AdmissionEnquiryForm({
       >
         <div className="admission-form-grid">
           <label>
-            {contact ? "Your name" : "Child’s name"}
+            {programme
+              ? "Student name"
+              : contact
+                ? "Your name"
+                : "Child’s name"}
             <input
               name="applicantName"
               minLength={2}
@@ -126,6 +154,36 @@ export function AdmissionEnquiryForm({
               maxLength={100}
             />
           </label>
+          {programme && (
+            <>
+              <label>
+                Date of birth
+                <input
+                  name="birthDate"
+                  type="date"
+                  max={
+                    applicationForm
+                      ? new Date().toISOString().slice(0, 10)
+                      : undefined
+                  }
+                  autoComplete="section-child bday"
+                  required
+                />
+              </label>
+              <label>
+                Gender
+                <select name="gender" defaultValue="" required>
+                  <option value="" disabled>
+                    Select gender
+                  </option>
+                  <option>Female</option>
+                  <option>Male</option>
+                  <option>Other</option>
+                  <option>Prefer not to say</option>
+                </select>
+              </label>
+            </>
+          )}
           {!contact && (
             <label>
               Parent/guardian name
@@ -149,9 +207,10 @@ export function AdmissionEnquiryForm({
             />
           </label>
           <label>
-            Mobile number (optional)
+            {programme ? "Contact number" : "Mobile number (optional)"}
             <input
               name="mobile"
+              required={!!programme}
               type="tel"
               pattern="(?:[+]91[ ]?)?[6-9][0-9]{9}"
               title="Enter a 10-digit Indian mobile number, optionally starting with +91"
@@ -159,46 +218,75 @@ export function AdmissionEnquiryForm({
               maxLength={20}
             />
           </label>
-          <label className="admission-form-wide">
-            {contact ? "Enquiry topic" : "Class requested"}
-            <select name="grade" defaultValue="" required>
-              <option value="" disabled>
-                {contact ? "Select a topic" : "Select a class"}
-              </option>
-              {contact ? (
-                [
-                  "Admissions",
-                  "Campus visit",
-                  "Academics",
-                  "School office",
-                  "Other",
-                ].map((topic) => <option key={topic}>{topic}</option>)
-              ) : (
-                <>
+          {programme ? (
+            <>
+              <label>
+                Applying for
+                <select name="grade" defaultValue={programme} required>
                   <option>Nursery</option>
-                  <option>LKG</option>
-                  <option>UKG</option>
-                  <option>Class I</option>
-                  <option>Class II</option>
-                  <option>Class III</option>
-                  <option>Class IV</option>
-                  <option>Class V</option>
-                </>
-              )}
-            </select>
-          </label>
-          <label className="admission-form-wide">
-            {contact
-              ? "Your question"
-              : "Questions or preferred start date (optional)"}
-            <textarea
-              name="message"
-              required={contact}
-              minLength={contact ? 5 : undefined}
-              rows={3}
-              maxLength={2000}
-            />
-          </label>
+                  <option>Primary</option>
+                </select>
+              </label>
+              <label>
+                Previous school (optional)
+                <input name="previousSchool" maxLength={150} />
+              </label>
+              <label className="admission-form-wide">
+                Address
+                <textarea
+                  name="address"
+                  autoComplete="street-address"
+                  rows={3}
+                  minLength={5}
+                  maxLength={500}
+                  required
+                />
+              </label>
+            </>
+          ) : (
+            <>
+              <label className="admission-form-wide">
+                {contact ? "Enquiry topic" : "Class requested"}
+                <select name="grade" defaultValue="" required>
+                  <option value="" disabled>
+                    {contact ? "Select a topic" : "Select a class"}
+                  </option>
+                  {contact ? (
+                    [
+                      "Admissions",
+                      "Campus visit",
+                      "Academics",
+                      "School office",
+                      "Other",
+                    ].map((topic) => <option key={topic}>{topic}</option>)
+                  ) : (
+                    <>
+                      <option>Nursery</option>
+                      <option>LKG</option>
+                      <option>UKG</option>
+                      <option>Class I</option>
+                      <option>Class II</option>
+                      <option>Class III</option>
+                      <option>Class IV</option>
+                      <option>Class V</option>
+                    </>
+                  )}
+                </select>
+              </label>
+              <label className="admission-form-wide">
+                {contact
+                  ? "Your question"
+                  : "Questions or preferred start date (optional)"}
+                <textarea
+                  name="message"
+                  required={contact}
+                  minLength={contact ? 5 : undefined}
+                  rows={3}
+                  maxLength={2000}
+                />
+              </label>
+            </>
+          )}
         </div>
 
         <label className="admission-honeypot" aria-hidden="true">
@@ -209,10 +297,16 @@ export function AdmissionEnquiryForm({
         <button
           className="button button-gold admission-submit"
           type="submit"
-          disabled={submitting}
+          disabled={submitting || (!!programme && !applicationForm)}
         >
           <Send size={16} />
-          {submitting ? "Sending enquiry…" : "Send Enquiry"}
+          {programme
+            ? submitting
+              ? "Submitting…"
+              : "Submit application"
+            : submitting
+              ? "Sending enquiry…"
+              : "Send Enquiry"}
         </button>
       </form>
 

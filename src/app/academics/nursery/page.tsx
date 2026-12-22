@@ -1,8 +1,11 @@
+import Image from "next/image";
 import { AcademicHero } from "../academic-hero";
 import { film as footage } from "@/lib/films";
 import { InnerPage } from "@/components/inner-page";
-import Link from "next/link";
+import { AdmissionEnquiryForm } from "@/components/admission-enquiry-form";
 import { Film } from "@/components/motion";
+import styles from "../admission.module.css";
+
 export const metadata = {
   title: "Nursery education",
   description:
@@ -31,9 +34,27 @@ export default function Page() {
             At home, try asking your child to count the steps to the door or
             find something that starts with a familiar sound.
           </p>
-          <Link className="pill" href="/admissions#admission-enquiry-form">
-            Admission Enquiry ↗
-          </Link>
+        </div>
+      </section>
+      <section
+        className={`container chapter ${styles.admission}`}
+        aria-label="Admission form"
+      >
+        <AdmissionEnquiryForm programme="Nursery" />
+        <div className={styles.overview}>
+          <Image
+            src="/images/cca%20and%20eca%20ativities%20bg.jpeg"
+            alt="Children playing with colourful shapes around a classroom table"
+            width={736}
+            height={1097}
+            sizes="(max-width: 900px) 94vw, (max-width: 1240px) 46vw, 550px"
+          />
+          <h3>A Joyful Beginning to Learning</h3>
+          <p>
+            Every child deserves a happy beginning. At King&apos;s Park, we create
+            a nurturing and playful environment where little learners explore,
+            discover, build confidence and develop essential early learning skills.
+          </p>
         </div>
       </section>
     </InnerPage>

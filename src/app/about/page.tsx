@@ -46,6 +46,14 @@ export default function Page() {
           aria-labelledby="school-title"
         >
           <div className={styles.schoolOverview}>
+            <div className={styles.schoolPhoto}>
+              <Image
+                src="/images/school%202.jpeg"
+                alt="King’s Park pupils colouring worksheets at their classroom desks"
+                fill
+                sizes="(max-width: 720px) 92vw, (max-width: 1120px) 40vw, 420px"
+              />
+            </div>
             <div>
               <h2 id="school-title">About Our School</h2>
               <p>
@@ -61,14 +69,6 @@ export default function Page() {
                 confidence.
               </p>
             </div>
-            <div className={styles.schoolPhoto}>
-              <Image
-                src="/images/school%202.jpeg"
-                alt="King’s Park pupils colouring worksheets at their classroom desks"
-                fill
-                sizes="(max-width: 720px) 92vw, (max-width: 1120px) 40vw, 420px"
-              />
-            </div>
           </div>
           <SchoolFigures about />
         </section>
@@ -78,7 +78,7 @@ export default function Page() {
           aria-labelledby="founder"
         >
           <div>
-            <p className={styles.kicker}>Our beginnings</p>
+            <p className={styles.kicker}>Know Our Roots</p>
             <h2 id="founder">Our Founder</h2>
             <p>
               Loganayagi founded King&apos;s Park with Sugumar in 2004 in
@@ -113,8 +113,9 @@ export default function Page() {
               abilities and kind to others.
             </p>
             <Image
-              src="/images/our-vision.png"
-              alt="Two pupils examining a seedling with a magnifying glass"
+              src="/images/our%20vision.jpg"
+              alt="A pupil writing beside a globe"
+              style={{ objectPosition: "center 30%" }}
               width={1536}
               height={1024}
               sizes="(max-width: 600px) 94vw, (max-width: 1240px) 46vw, 558px"
@@ -127,8 +128,9 @@ export default function Page() {
               maths, with time for creativity, friendship and play.
             </p>
             <Image
-              src="/images/our-mission.png"
-              alt="A teacher helping two pupils build a pattern with coloured blocks"
+              src="/images/our%20mission.jpg"
+              alt="Pupils raising a trophy together"
+              style={{ objectPosition: "center 40%" }}
               width={1536}
               height={1024}
               sizes="(max-width: 600px) 94vw, (max-width: 1240px) 46vw, 558px"
