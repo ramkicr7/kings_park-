@@ -90,7 +90,7 @@ export default function Home() {
             </div>
             <a
               className="pill"
-              href="mailto:kpsennore@gmail.com?subject=Teaching%20enquiry"
+              href="mailto:academykingspark@gmail.com?subject=Teaching%20enquiry"
             >
               Email the office <ArrowUpRight />
             </a>

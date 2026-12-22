@@ -62,11 +62,11 @@ export default function Page() {
                   <small>+91 7989086003</small>
                 </span>
               </a>
-              <a href="mailto:kpsennore@gmail.com">
+              <a href="mailto:academykingspark@gmail.com">
                 <Mail size={18} />
                 <span>
                   <strong>Email</strong>
-                  <small>kpsennore@gmail.com</small>
+                  <small>academykingspark@gmail.com</small>
                 </span>
               </a>
             </div>

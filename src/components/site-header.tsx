@@ -56,8 +56,8 @@ export function SiteHeader() {
             <a href="tel:+918270661421">
               <Phone size={14} /> +91 8270661421
             </a>
-            <a aria-label="Email the school" href="mailto:kpsennore@gmail.com">
-              <Mail size={14} /> <span>kpsennore@gmail.com</span>
+            <a aria-label="Email the school" href="mailto:academykingspark@gmail.com">
+              <Mail size={14} /> <span>academykingspark@gmail.com</span>
             </a>
             <span className="topbar-hours">
               <Clock size={14} /> Mon-Sat, 9 AM-4 PM

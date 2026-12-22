@@ -1,4 +1,4 @@
-﻿import { InnerPage } from "@/components/inner-page";
+import { InnerPage } from "@/components/inner-page";
 import Link from "next/link";
 import { SchoolContactHero } from "@/components/school-contact-hero";
 import { AdmissionEnquiryForm } from "@/components/admission-enquiry-form";
@@ -24,7 +24,7 @@ export default function Page() {
           <p>
             <a href="tel:+918270661421">+91 8270661421</a>
             <br />
-            <a href="mailto:kpsennore@gmail.com">kpsennore@gmail.com</a>
+            <a href="mailto:academykingspark@gmail.com">academykingspark@gmail.com</a>
           </p>
           <Link
             className="pill"

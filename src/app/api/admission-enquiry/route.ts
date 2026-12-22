@@ -98,7 +98,7 @@ export async function POST(request: Request) {
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.RESEND_FROM_EMAIL;
-  const to = process.env.ADMISSIONS_TO_EMAIL || "kpsennore@gmail.com";
+  const to = process.env.ADMISSIONS_TO_EMAIL || "academykingspark@gmail.com";
 
   if (!apiKey || !from) {
     return Response.json(

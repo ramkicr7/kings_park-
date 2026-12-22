@@ -68,8 +68,8 @@ export function SiteFooter() {
           <a href="tel:+918270661421">
             <Phone size={16} /> +91 8270661421
           </a>
-          <a aria-label="Email the school" href="mailto:kpsennore@gmail.com">
-            <Mail size={16} /> <span>kpsennore@gmail.com</span>
+          <a aria-label="Email the school" href="mailto:academykingspark@gmail.com">
+            <Mail size={16} /> <span>academykingspark@gmail.com</span>
           </a>
           <p>
             Monday to Saturday

@@ -33,7 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               name: "King's Park Nursery and Primary School",
               foundingDate: "2004",
               telephone: "+918270661421",
-              email: "kpsennore@gmail.com",
+              email: "academykingspark@gmail.com",
               address: {
                 "@type": "PostalAddress",
                 streetAddress: "8th Street, Ulaganathapuram, Ennore",
