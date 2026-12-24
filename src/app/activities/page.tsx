@@ -12,6 +12,7 @@ import { Suspense } from "react";
 import { ActivityPhotoGallery } from "@/components/activity-photo-gallery";
 import { InnerPage } from "@/components/inner-page";
 import { getAllActivitiesPhotos } from "@/lib/all-activities-gallery";
+import { VideoShowcase } from "@/components/videos/VideoShowcase";
 
 export default function Page() {
   return (
@@ -51,6 +52,12 @@ export default function Page() {
       <Suspense fallback={null}>
         <ActivityGallerySection compact />
       </Suspense>
+      <VideoShowcase
+        category="activity"
+        eyebrow="BEYOND ACADEMICS"
+        title="Our activities in action"
+        description="Watch our students develop confidence, creativity and teamwork through exciting school activities."
+      />
       <Suspense
         fallback={
           <div

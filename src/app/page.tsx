@@ -15,6 +15,7 @@ import { MobileActionBar } from "@/components/mobile-action-bar";
 import { Programmes } from "@/components/programmes";
 import { AdmissionEnquiryForm } from "@/components/admission-enquiry-form";
 import { PageMain } from "@/components/motion";
+import { VideoShowcase } from "@/components/videos/VideoShowcase";
 
 export default function Home() {
   return (
@@ -66,6 +67,13 @@ export default function Home() {
         <div className="programme-band">
           <Programmes />
         </div>
+        <VideoShowcase
+          category="activity"
+          eyebrow="LIFE AT KING'S PARK"
+          title="Learning beyond the classroom"
+          description="Discover how our children explore, create and grow through everyday activities."
+          action={{ label: "Explore Activities", href: "/activities" }}
+        />
 
         <section className="container chapter duo invitation home-admission">
           <div className="home-admission-copy">

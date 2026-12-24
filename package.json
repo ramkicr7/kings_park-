@@ -4,9 +4,11 @@
   "private": true,
   "scripts": {
     "predev": "node scripts/prepare-dev.mjs",
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "node scripts/dev-with-videos.mjs",
+    "build": "node scripts/optimize-videos.mjs && next build && node scripts/prepare-production.mjs",
+    "videos:optimize": "node scripts/optimize-videos.mjs",
+    "videos:watch": "node scripts/watch-videos.mjs",
+    "start": "node .next/standalone/server.js",
     "lint": "eslint"
   },
   "dependencies": {
@@ -26,6 +28,7 @@
   },
   "devDependencies": {
     "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@ffprobe-installer/ffprobe": "^2.1.2",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -35,6 +38,7 @@
     "eslint-config-next": "16.5.1",
     "playwright": "^1.66.0",
     "prettier": "^3.10.2",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

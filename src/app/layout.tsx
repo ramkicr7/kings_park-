@@ -8,6 +8,7 @@ import "./school.css";
 import "pannellum/build/pannellum.css";
 import "./cinema.css";
 import "./red.css";
+import "./videos.css";
 import { SchoolBackdrop } from "@/components/school-backdrop";
 
 export const metadata: Metadata = {

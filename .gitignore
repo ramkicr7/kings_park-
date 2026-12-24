@@ -20,6 +20,11 @@
 # production
 /build
 
+# Original videos are private source material; optimized web assets remain tracked.
+/public/videos/activity/*.mp4
+/public/videos/about/*.mp4
+/.video-optimization.lock
+
 # misc
 .DS_Store
 *.pem

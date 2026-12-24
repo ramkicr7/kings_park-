@@ -10,6 +10,7 @@ import { TeacherCarousel } from "@/components/teacher-carousel";
 import { Film, PageMain } from "@/components/motion";
 import { SchoolFigures } from "./school-figures";
 import styles from "./about.module.css";
+import { VideoShowcase } from "@/components/videos/VideoShowcase";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -149,6 +150,14 @@ export default function Page() {
             <TeacherCarousel />
           </div>
         </section>
+
+        <VideoShowcase
+          category="about"
+          eyebrow="INSIDE OUR SCHOOL"
+          title="A glimpse of King's Park"
+          description="Step inside our school and discover the people, experiences and moments that make King's Park special."
+          theme="burgundy"
+        />
 
         <section className={`container ${styles.visit}`}>
           <div className={styles.visitInfo}>
