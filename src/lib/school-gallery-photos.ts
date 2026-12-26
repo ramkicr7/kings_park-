@@ -4,7 +4,8 @@ import type { ActivityPhoto } from "@/lib/activity-galleries";
 
 const imageRoot = path.join(process.cwd(), "public", "images");
 const imageExtensions = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
-const excludedBackgrounds = new Set([
+const excludedImages = new Set([
+  "king’s park gold crest logo.png",
   "admission bg.jpeg",
   "cca and eca ativities bg.jpeg",
 ]);
@@ -30,7 +31,7 @@ async function listImages(directory: string): Promise<string[]> {
       (entry) =>
         entry.isFile() &&
         imageExtensions.has(path.extname(entry.name).toLowerCase()) &&
-        !excludedBackgrounds.has(entry.name.toLowerCase()),
+        !excludedImages.has(entry.name.toLowerCase()),
     )
     .map((entry) => path.join(directory, entry.name));
 

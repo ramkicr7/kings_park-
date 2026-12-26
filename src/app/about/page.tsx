@@ -96,7 +96,7 @@ export default function Page() {
           </div>
           <div className={styles.seal}>
             <Image
-              src="/kings-park-logo.jpeg"
+              src="/images/King%E2%80%99s%20Park%20Gold%20Crest%20Logo.png"
               width={152}
               height={152}
               alt="King's Park school crest"

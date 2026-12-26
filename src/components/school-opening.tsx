@@ -417,7 +417,7 @@ export function SchoolOpening() {
         <Ruler className="school-icon ruler" />
         <Sparkles className="school-icon glitter" />
         <Image
-          src="/kings-park-logo.jpeg"
+          src="/images/King%E2%80%99s%20Park%20Gold%20Crest%20Logo.png"
           width={112}
           height={112}
           alt=""

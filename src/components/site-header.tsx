@@ -79,7 +79,7 @@ export function SiteHeader() {
           <Link href="/" className="brand" aria-label="King's Park home">
             <Image
               className="brand-logo"
-              src="/kings-park-logo.jpeg"
+              src="/images/King%E2%80%99s%20Park%20Gold%20Crest%20Logo.png"
               alt=""
               width={72}
               height={72}

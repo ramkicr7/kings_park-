@@ -11,7 +11,7 @@ export function SiteFooter() {
           <div className="footer-brand">
             <Image
               className="footer-logo"
-              src="/kings-park-logo.jpeg"
+              src="/images/King%E2%80%99s%20Park%20Gold%20Crest%20Logo.png"
               alt=""
               width={62}
               height={62}

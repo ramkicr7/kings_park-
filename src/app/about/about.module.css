@@ -238,7 +238,7 @@
   border-radius: 6px;
 }
 .seal img {
-  border-radius: 50%;
+  object-fit: contain;
 }
 .values {
   display: grid;

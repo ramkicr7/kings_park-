@@ -43,8 +43,7 @@
   .signature img {
     width: clamp(70px, 11vmin, 112px);
     height: auto;
-    border-radius: 50%;
-    box-shadow: 0 12px 32px #45031944;
+    filter: drop-shadow(0 12px 16px #45031944);
   }
   .signature strong {
     display: flex;
